@@ -31,7 +31,7 @@ await writeFile(at("dist/geo.js"), `window.GEO=${geo};\n`);
 const app = await joined("site", /^app-\d+\.js$/);       // one script, kept in two files
 await writeFile(at("dist/app.js"), app);
 for (const f of ["index.html", "style.css", "manifest.webmanifest"]) await copyFile(at("site", f), at("dist", f));
-for (const [name, size, scale] of [["icon-180.png", 180, 0.94], ["icon-192.png", 192, 1], ["icon-512.png", 512, 1], ["icon-maskable-512.png", 512, 0.78]]) await writeFile(at("dist", name), icon(size, scale));
+for (const [name, size, scale] of [["icon-180.png", 180, 1.08], ["icon-192.png", 192, 1.12], ["icon-512.png", 512, 1.12], ["icon-maskable-512.png", 512, 0.96]]) await writeFile(at("dist", name), icon(size, scale));
 const design = await Promise.all(["index.html", "style.css", "sw.js"].map(f => read(`site/${f}`)));
 await writeFile(at("dist/sw.js"), (await read("site/sw.js")).replace("__BUILD__", sha(design.join("") + app + geo + text).slice(0, 12)));
 await writeFile(at("dist/robots.txt"), "User-agent: *\nDisallow: /\n");

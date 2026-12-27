@@ -1,17 +1,12 @@
-// Draws the app icon, a kraft registry tag with the file letter B, as PNGs. No image files are kept in the repo.
+// Draws the app icon as PNGs: a letter B made only of its two gaps, the lower one lit. No image files are kept in the repo.
 import { deflateSync } from "node:zlib";
 
-const NIGHT = [20, 22, 21], KRAFT = [184, 149, 106];
-const inTag = (x, y) => x >= 120 && x <= 392 && y >= 84 && y <= 428 && x - 120 + (y - 84) >= 56 && 392 - x + (y - 84) >= 56;
-const bar = (x0, y0, x1, y1) => (x, y) => x >= x0 && x <= x1 && y >= y0 && y <= y1;
-const bowl = (cx, cy, r) => (x, y) => x >= cx && Math.abs(Math.hypot(x - cx, y - cy) - r) <= 15;
-const inked = [
-  (x, y) => Math.hypot(x - 256, y - 132) <= 17,                                         // the punched hole
-  bar(148, 389.5, 364, 394.5),                                                          // the rule
-  bar(191, 172, 221, 364), bar(178, 172, 262, 202), bar(191, 248, 272, 278), bar(178, 334, 272, 364),
-  bowl(262, 225, 38), bowl(272, 306, 43),
-];
-const colour = (x, y) => inTag(x, y) && !inked.some(f => f(x, y)) ? KRAFT : NIGHT;
+const NIGHT = [20, 22, 21], BONE = [243, 241, 234], AMBER = [224, 176, 98];
+// A gap: straight on the left, round on the right (x, y = top left; w, h = size).
+const gap = (x0, y0, w, h) => { const r = h / 2, cx = x0 + w - r, cy = y0 + r;
+  return (x, y) => x >= x0 && y >= y0 && y <= y0 + h && (x <= cx || Math.hypot(x - cx, y - cy) <= r); };
+const upper = gap(144, 96, 190, 140), lower = gap(144, 272, 232, 150);
+const colour = (x, y) => upper(x, y) ? BONE : lower(x, y) ? AMBER : NIGHT;
 
 const table = Array.from({ length: 256 }, (_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xedb88320 ^ (n >>> 1) : n >>> 1; return n >>> 0; });
 const crc = b => { let c = 0xffffffff; for (const v of b) c = table[(c ^ v) & 255] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; };
@@ -22,7 +17,7 @@ const chunk = (type, body) => {
   return out;
 };
 
-// size in pixels; scale shrinks the tag inside the square (Android crops maskable icons to a circle).
+// size in pixels; scale sizes the letter inside the square (Android crops maskable icons to a circle).
 export function icon(size, scale = 1) {
   const S = 4, raw = Buffer.alloc(size * (size * 3 + 1));
   for (let py = 0, o = 0; py < size; py++) {

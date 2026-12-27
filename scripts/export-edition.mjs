@@ -39,3 +39,6 @@ for (const [i, p] of parts.entries()) await writeFile(path.join(dir, `part-${i +
 const meta = { builtAt: src.builtAt, parts: parts.length, sha256: createHash("sha256").update(text).digest("hex") };
 await writeFile(path.join(dir, "meta.json"), JSON.stringify(meta, null, 2) + "\n");
 console.log(`[export] ${parts.length} parts, ${Buffer.byteLength(text)} bytes`);
+// What to push, in this order, one call each. A part's "content" is a reference to the file, not its text.
+for (const [i, p] of parts.entries()) console.log(JSON.stringify({ path: `edition/part-${i + 1}.txt`, content: `sha256:${createHash("sha256").update(p).digest("hex")}:${path.join(dir, `part-${i + 1}.txt`)}` }));
+console.log("last, as plain text: " + JSON.stringify({ path: "edition/meta.json", content: JSON.stringify(meta, null, 2) + "\n" }));
