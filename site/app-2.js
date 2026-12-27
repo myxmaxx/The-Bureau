@@ -310,6 +310,34 @@ $("dir").innerHTML=`<details class="fdr" data-k="read"><summary><span class="fn"
 }</div></details>`;
 $("status").innerHTML="";
 
+/* files brought from the old page: "#bring=" holds a list made by its "Copy to the app" button. Anyone could write such a link,
+   so the reader is asked first, and only web links and plain desk codes are taken. */
+function readBring(){const h=location.hash;if(!h.startsWith("#bring="))return null;
+  try{const bytes=Uint8Array.from(atob(h.slice(7).replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0)),d=JSON.parse(new TextDecoder().decode(bytes));
+    const day=t=>{const x=new Date(t);return isNaN(x)?new Date().toISOString():x.toISOString()},codes=a=>(Array.isArray(a)?a:[]).filter(c=>typeof c==="string"&&/^[A-Z0-9]{1,12}$/.test(c)).slice(0,200);
+    const files=(Array.isArray(d.s)?d.s:[]).slice(0,3000).filter(r=>Array.isArray(r)&&/^https?:\/\//i.test(r[0])&&typeof r[1]==="string"&&r[1].trim())
+      .map(([link,title,code,published,at])=>({link:String(link),title:title.slice(0,500),code:codes([code])[0]||"FILE",published:day(published),at:+at||0}));
+    return {files,follow:codes(d.f),mute:codes(d.m)}}catch(_){return {bad:true}}}
+function drawBring(){const got=readBring(),el=$("bring");if(!got){return}
+  const done=()=>{history.replaceState(null,"",location.pathname+location.search)};
+  const say=(text,buttons)=>{el.innerHTML=`<span class="dn" style="flex:1 1 100%">${esc(text)}</span>${buttons}`;el.hidden=false;el.scrollIntoView({block:"center"})};
+  const close=`<button class="tbtn" type="button" data-b="no">Close</button>`;
+  el.onclick=e=>{const b=e.target.closest("[data-b]");if(!b)return;
+    if(b.dataset.b==="no"){el.hidden=true;done();return}
+    if(b.dataset.b==="see"){el.hidden=true;$("savedfold").open=true;$("savedfold").scrollIntoView({block:"start"});return}
+    const here=new Set(saved.map(f=>f.link)),fresh=files.filter(f=>!here.has(f.link)&&here.add(f.link)),keep=saved;
+    saved=[...saved,...fresh].sort((x,y)=>(y.at||0)-(x.at||0));store("bu-saved",saved);
+    if(load("bu-saved",[]).length!==saved.length){saved=keep;say("This browser wouldn’t keep the files. Nothing was added.",close);return}
+    follow.forEach(c=>{if(!muted.has(c))followed.add(c)});mute.forEach(c=>{if(!followed.has(c))muted.add(c)});
+    store("bu-follow",[...followed]);store("bu-mute",[...muted]);done();drawAll();
+    const old=files.length-fresh.length;
+    say(files.length?(fresh.length?`${fresh.length} ${fresh.length===1?"file":"files"} added${old?`, ${old} already here`:""}.`:"They were all here already."):"Your desk choices are here.",`<button class="tbtn" type="button" data-b="see">See them</button>`)};
+  if(got.bad||!(got.files.length||got.follow.length||got.mute.length)){say("That link didn’t carry any files. Try the button on the old page again.",close);return}
+  const {files,follow,mute}=got,desks=follow.length+mute.length;
+  say(`Bring in ${[files.length?`${files.length} saved ${files.length===1?"file":"files"}`:"",desks?"your desk choices":""].filter(Boolean).join(" and ")} from the old page?`,
+    `<button class="tbtn" type="button" data-b="yes" aria-pressed="true">Bring in</button><button class="tbtn" type="button" data-b="no">Not now</button>`)}
+drawBring();addEventListener("hashchange",drawBring);
+
 /* my files */
 const drawTheme=()=>[...$("theme").children].forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.th===window.__theme())));
 $("theme").addEventListener("click",e=>{const b=e.target.closest("[data-th]");if(!b)return;window.__setTheme(b.dataset.th==="auto"?null:b.dataset.th);drawTheme()});drawTheme();
