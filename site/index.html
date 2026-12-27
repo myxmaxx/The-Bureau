@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<script>/* Paper or night: follow the phone unless the reader has chosen. */
+(function(){var m=window.matchMedia&&matchMedia("(prefers-color-scheme: light)"),pick=null;try{pick=localStorage.getItem("bu-theme")}catch(_){}
+function apply(){var t=pick==="light"||pick==="dark"?pick:(m&&m.matches?"light":"dark");document.documentElement.dataset.theme=t;var c=document.querySelector('meta[name=theme-color]');if(c)c.content=t==="light"?"#fff1e0":"#141615"}
+window.__setTheme=function(p){pick=p;try{p?localStorage.setItem("bu-theme",p):localStorage.removeItem("bu-theme")}catch(_){}apply()};window.__theme=function(){return pick||"auto"};
+apply();if(m&&m.addEventListener)m.addEventListener("change",apply)})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#141615">
+<meta name="description" content="A world news registry, read from non-Western desks.">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="The Bureau">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>The Bureau</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&family=Courier+Prime:wght@400;700&family=Archivo:wght@400&family=Archivo+Narrow:wght@500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>window.__setTheme(window.__theme()==="auto"?null:window.__theme())</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<button class="newbar" id="newbar" type="button" hidden></button>
+<div class="wrap">
+  <div class="top lab" id="dateline"></div>
+  <header class="mast"><h1>The Bureau</h1></header>
+</div>
+<div class="tape" id="tape" role="marquee" aria-label="Latest dispatches. Tap to stop, then tap one to open it."><div class="tkrun" id="tkrun"></div><span class="tstate" id="tstate" hidden>STOPPED · TAP A LINE</span></div>
+
+<div class="wrap">
+  <details class="fold deskfold" id="deskfold">
+    <summary><span class="lab">Desk</span><span class="val" id="deskval">All</span></summary>
+    <div class="body"><ul class="opts" id="opts" role="radiogroup" aria-label="Desk"></ul></div>
+  </details>
+  <div class="deskcard" id="deskcard" hidden></div>
+
+  <details class="fold sec first" id="sunfold" open hidden>
+    <summary><span class="lab">The Palimpsest</span><span class="val" id="sunval"></span></summary>
+    <div class="secbody"><div id="sunday"></div></div>
+  </details>
+  <details class="fold sec first" id="leadfold" open>
+    <summary><span class="lab" id="lt">Leading files</span><span class="val" id="ltsub"></span></summary>
+    <div class="secbody">
+    <div id="leads"></div>
+    </div>
+  </details>
+
+  <div class="drawers">
+    <details class="fold" id="dosfold">
+    <summary><span class="lab">Dossiers</span><span class="val" id="dosval"></span></summary>
+    <div class="body"><p class="radsub lab">The wars still running, from everything filed here.</p><div id="dossiers"></div></div>
+  </details>
+    <details class="fold" id="radarfold">
+    <summary><span class="lab">Lacunae</span><span class="val" id="radarval"></span></summary>
+    <div class="body"><p class="radsub lab">Filed by one small source, carried by no one else.</p><div id="radar"></div><div id="blind"></div></div>
+  </details>
+  <details class="fold" id="margfold">
+    <summary><span class="lab">Marginalia</span><span class="val" id="margval"></span></summary>
+    <div class="body"><p class="radsub lab">Coincidence, chance and the strange things told.</p><div id="marg"></div></div>
+  </details>
+  <details class="fold" id="voicefold">
+    <summary><span class="lab">Voices</span><span class="val" id="voiceval"></span></summary>
+    <div class="body"><p class="radsub lab">People, not outlets. Labelled by who they are.</p><div id="voices"></div></div>
+  </details>
+  </div>
+
+  <details class="fold sec" id="regfold" open>
+    <summary><span class="lab" id="wr">Registry</span><span class="val" id="wsub"></span></summary>
+    <div class="secbody">
+    <div class="cols"><span style="white-space:nowrap"><span class="hm">FILE </span>No.</span><span>SUBJECT OF FILE</span></div>
+    <div id="files"></div>
+    <button class="more" id="more" type="button" hidden>OLDER FILES</button>
+    </div>
+  </details>
+
+
+  <div class="lower">
+    <details class="fold" id="savedfold">
+      <summary><span class="lab">Archive</span><span class="val" id="savedval"></span></summary>
+      <div class="body"><div id="saved"></div></div>
+    </details>
+    <details class="fold">
+      <summary><span class="lab">Source index</span><span class="val" id="ixsub"></span></summary>
+      <div class="body"><div id="onfile"></div><div id="dir"></div><div class="status lab" id="status"></div></div>
+    </details>
+  </div>
+  <footer class="lab"><span id="foot"></span><br><span class="theme" id="theme" role="group" aria-label="Paper"><button type="button" data-th="auto">Auto</button><button type="button" data-th="light">Paper</button><button type="button" data-th="dark">Night</button></span></footer>
+</div>
+
+<div class="story" id="story" hidden role="dialog" aria-modal="true" aria-label="The Vignette">
+  <div class="sname">VIGNETTE</div>
+  <div class="sbar" id="sbar"></div>
+  <div class="shead"><span class="num" id="snum"></span><span class="lab" id="sreg"></span><button class="x" id="sclose" type="button" aria-label="Close">×</button></div>
+  <div class="sbody" id="sbody"><div class="frame" id="sframe"></div></div>
+  <div class="sfoot lab"><span>Swipe down · back</span><span id="shint">Swipe up ↑</span></div>
+</div>
+
+<script src="geo.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
