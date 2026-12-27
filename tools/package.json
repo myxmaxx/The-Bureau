@@ -1,0 +1,17 @@
+{
+  "name": "the-bureau",
+  "version": "1.0.0",
+  "description": "A world news registry, read from non-Western desks. Rebuilt hourly from RSS.",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "node src/build.js",
+    "build:fixtures": "node src/build.js --fixtures",
+    "preview": "node src/build.js --fixtures && npx --yes serve dist"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.12.0",
+    "rss-parser": "^3.13.0"
+  }
+}

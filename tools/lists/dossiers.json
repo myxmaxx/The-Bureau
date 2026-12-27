@@ -1,0 +1,12 @@
+{
+ "_note": "Dossiers: standing files on ongoing wars, built only from what the Bureau has filed. Each edition, registry files and voice posts whose headline matches a dossier's keywords are added to it (kept for 21 days). The refresh editor writes a short 'state of play' for each dossier that received new files (editor.json \"dossiers\": {\"<id>\": \"...\"}); otherwise the last one is kept with its date. Keywords are matched at the start of a word, case-insensitive. Add, rename or retire a dossier by editing this list. A dossier marked \"standby\": true stays off the page until a run opens it with \"open\": [\"<id>\"] in editor.json; the build remembers it in data.json (history.opened), so this file does not need to change.",
+ "dossiers": [
+  { "id": "yemen", "name": "The war in Yemen", "keywords": ["yemen", "houthi", "ansar allah", "sanaa", "sana'a", "aden", "hodeidah", "hudaydah", "taiz", "marib", "bab al-mand", "saada", "army21ye"] },
+  { "id": "iran", "name": "The Iran war and the blockade", "keywords": ["iran", "tehran", "irgc", "revolutionary guard", "hormuz", "pezeshkian", "araghchi", "khamenei"] },
+  { "id": "gaza", "name": "Gaza and the West Bank", "keywords": ["gaza", "west bank", "palestin", "hamas", "rafah", "khan younis", "jenin", "nablus", "hebron", "ramallah", "settler"] },
+  { "id": "lebanon", "name": "Lebanon and the south", "keywords": ["lebanon", "lebanese", "hezbollah", "beirut", "unifil", "litani"] },
+  { "id": "ukraine", "name": "The war in Ukraine", "keywords": ["ukrain", "kyiv", "kharkiv", "odesa", "donbas", "donetsk", "luhansk", "zaporizh", "crimea", "kerch", "zelensk"] },
+  { "id": "sudan", "name": "The war in Sudan", "keywords": ["sudan", "darfur", "khartoum", "el fasher", "el-fasher", "rapid support forces"] },
+  { "id": "cuba", "name": "Cuba and the United States", "standby": true, "keywords": ["cuba", "havana", "la habana", "díaz-canel", "diaz-canel", "guantánamo", "guantanamo"] }
+ ]
+}

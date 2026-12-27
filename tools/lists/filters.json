@@ -1,0 +1,18 @@
+{
+ "_note": "Stories matching any of these are dropped before ranking. Patterns are case-insensitive regular expressions. 'url' is tested against the story's web address, 'title' against its headline.",
+ "url": [
+  "/(lifestyle|life-style|entertainment|showbiz|celebrity|fashion|style|beauty|wellness|food|recipes?|travel|culture|arts?|books|music|film|tv)/",
+  "/(sports?|cricket|football|soccer|tennis|golf|nfl|motorsport|racing)/",
+  "/(nollywood|bollywood|brainteaser|quiz|puzzles?|horoscopes?|crossword|podcasts?)/"
+ ],
+ "title": [
+  "^(photos?|pictures|video|watch|listen|podcast|quiz|recipe|horoscope)\\b",
+  "\\b(theatre|film|book|album|restaurant) review\\b",
+  "\\bquiz\\b",
+  "here[’']s how\\b",
+  "^how to\\b",
+  "\\b(olympic|olympics|world cup|premier league|grand slam|cricket|football|fifa|golf|tennis|rower|striker|midfielder|goalkeeper|stableford|vikings|49ers|messi)\\b",
+  "\\bi have a picture for you\\b",
+  "\\b(culinary|chef|cuisine|recipes?|restaurants?)\\b"
+ ]
+}
