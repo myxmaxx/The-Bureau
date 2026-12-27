@@ -4,6 +4,7 @@ import { writeFile } from "node:fs/promises";
 import { newKeys } from "./lock.mjs";
 
 const arg = process.argv.find(a => a.startsWith("--voices="))?.slice(9) || "";
+const voices = arg === "all" ? "all" : arg.split(",").filter(Boolean);
 const { key, mine } = newKeys(), asked = new Date().toISOString();
-await writeFile("gather-run.json", JSON.stringify({ asked, mine }), { mode: 0o600 });
-console.log(JSON.stringify({ asked, key, voices: arg === "all" ? "all" : arg.split(",").filter(Boolean) }, null, 2));
+await writeFile("gather-run.json", JSON.stringify({ asked, mine, voices }), { mode: 0o600 });
+console.log(JSON.stringify({ asked, key, voices }, null, 2));

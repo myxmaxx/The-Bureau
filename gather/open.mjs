@@ -53,8 +53,9 @@ for (const r of results) {
 }
 // A source or voice added to the working lists since the repo's copy was made is read the old way too.
 if (arg("lists")) {
-  const known = new Set(results.map(r => r.code)), feeds = JSON.parse(await readFile(path.join(arg("lists"), "feeds.json"), "utf8")).feeds;
-  feeds.filter(f => !known.has(f.code)).forEach(f => old.push(`${f.code} (new to the lists)`));
+  const list = async n => JSON.parse(await readFile(path.join(arg("lists"), `${n}.json`), "utf8"))[n], known = new Set(results.map(r => r.code));
+  const voices = (await list("voices")).filter(v => run.voices === "all" || run.voices.includes(v.code));
+  [...await list("feeds"), ...voices].filter(d => !known.has(d.code)).forEach(d => old.push(`${d.code} (new to the lists)`));
 }
 await writeFile("to-translate.json", JSON.stringify(waiting, null, 1));
 console.log(`${saved} saved, gathered at ${box.gathered}`);
