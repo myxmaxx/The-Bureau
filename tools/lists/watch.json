@@ -1,0 +1,117 @@
+{
+ "_note": "Topics the editor follows across editions. One file on a topic goes in Lacunae (even from a major outlet); two or more files from different sources in one edition become a lead that names the pattern. A topic is either a plain 'keywords' list or a two-condition 'rule': a file counts only when its title or description names a target AND an action. 'strong' actions count on their own; 'weak' ones only when one of 'cyberWords' also appears. Targets in 'strongOnly' classes count only with a strong action. Terms match whole words, case-insensitive, with plural and past-tense endings. Add or drop topics by asking Claude.",
+ "topics": [
+  {
+   "name": "Cyber attacks",
+   "since": "2026-11-22",
+   "ruleSince": "2026-11-26",
+   "rule": {
+    "targets": {
+     "state": [
+      "ministry",
+      "ministries",
+      "government network",
+      "government system",
+      "government website",
+      "parliament",
+      "election commission",
+      "foreign office",
+      "embassy",
+      "embassies",
+      "armed forces",
+      "air force",
+      "military",
+      "navy",
+      "army"
+     ],
+     "energy": [
+      "energy grid",
+      "power grid",
+      "national grid",
+      "electricity network",
+      "electricity grid",
+      "power plant",
+      "power station",
+      "nuclear plant",
+      "pipeline",
+      "oil facility",
+      "gas facility",
+      "refinery"
+     ],
+     "telecoms": [
+      "telecoms",
+      "telecommunications",
+      "telecom operator",
+      "telecom company",
+      "mobile operator",
+      "internet provider",
+      "undersea cable",
+      "subsea cable"
+     ],
+     "defence industry": [
+      "defence contractor",
+      "defense contractor",
+      "arms maker",
+      "arms manufacturer",
+      "military contractor"
+     ],
+     "finance": [
+      "central bank",
+      "stock exchange",
+      "payment system",
+      "SWIFT"
+     ],
+     "other infrastructure": [
+      "water utility",
+      "water supply",
+      "port",
+      "airport",
+      "railway",
+      "railways"
+     ]
+    },
+    "strongOnly": [
+     "other infrastructure"
+    ],
+    "strong": [
+     "cyberattack",
+     "cyber-attack",
+     "cyber attack",
+     "cyber operation",
+     "hack",
+     "hacker",
+     "hacking",
+     "DDoS",
+     "wiper",
+     "malware",
+     "ransomware",
+     "spyware",
+     "intrusion",
+     "cyber-espionage",
+     "cyber espionage"
+    ],
+    "weak": [
+     "breach",
+     "blackout",
+     "outage",
+     "compromise",
+     "leak",
+     "infiltrate"
+    ],
+    "cyberWords": [
+     "cyber",
+     "hack",
+     "hacker",
+     "hacked",
+     "malware",
+     "network",
+     "networks",
+     "system",
+     "systems",
+     "data",
+     "servers"
+    ]
+   }
+  }
+ ]
+}

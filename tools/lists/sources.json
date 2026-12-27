@@ -1,0 +1,203 @@
+{
+  "_note": "The Source index on the page. Purely links — edit freely. In 'Voices without a feed', a 4th and 5th entry (region, country) file the voice in its region's folder.",
+  "collections": [
+    {
+      "name": "Public broadcasters",
+      "items": [
+        [
+          "NHK World-Japan",
+          "Japan",
+          "https://www3.nhk.or.jp/nhkworld/"
+        ],
+        [
+          "CNA",
+          "Singapore",
+          "https://www.channelnewsasia.com/"
+        ],
+        [
+          "KBS World",
+          "South Korea",
+          "https://world.kbs.co.kr/"
+        ],
+        [
+          "DD News",
+          "India",
+          "https://ddnews.gov.in/en/"
+        ],
+        [
+          "SABC News",
+          "South Africa",
+          "https://www.sabcnews.com/"
+        ],
+        [
+          "ABC News",
+          "Australia",
+          "https://www.abc.net.au/news"
+        ],
+        [
+          "RNZ",
+          "New Zealand",
+          "https://www.rnz.co.nz/"
+        ],
+        [
+          "Al Jazeera English",
+          "Qatar",
+          "https://www.aljazeera.com/"
+        ]
+      ]
+    },
+    {
+      "name": "Newspapers",
+      "items": [
+        [
+          "Prothom Alo English",
+          "Bangladesh",
+          "https://en.prothomalo.com/"
+        ],
+        [
+          "The Daily Star",
+          "Bangladesh",
+          "https://www.thedailystar.net/"
+        ],
+        [
+          "Dawn",
+          "Pakistan",
+          "https://www.dawn.com/"
+        ],
+        [
+          "The Hindu",
+          "India",
+          "https://www.thehindu.com/"
+        ],
+        [
+          "Scroll.in",
+          "India",
+          "https://scroll.in/"
+        ],
+        [
+          "South China Morning Post",
+          "Hong Kong",
+          "https://www.scmp.com/"
+        ],
+        [
+          "Nikkei Asia",
+          "Japan",
+          "https://asia.nikkei.com/"
+        ],
+        [
+          "Africanews",
+          "Pan-African",
+          "https://www.africanews.com/"
+        ],
+        [
+          "Mail & Guardian",
+          "South Africa",
+          "https://mg.co.za/"
+        ],
+        [
+          "MercoPress",
+          "South Atlantic",
+          "https://en.mercopress.com/"
+        ],
+        [
+          "Buenos Aires Times",
+          "Argentina",
+          "https://www.batimes.com.ar/"
+        ],
+        [
+          "Folha de S.Paulo",
+          "Brazil · Portuguese",
+          "https://www.folha.uol.com.br/"
+        ]
+      ]
+    },
+    {
+      "name": "Iran",
+      "items": [
+        [
+          "Amwaj.media",
+          "Iran & the Gulf · independent analysis",
+          "https://amwaj.media/"
+        ],
+        [
+          "Tehran Times",
+          "Tehran · the official line",
+          "https://www.tehrantimes.com/"
+        ]
+      ]
+    },
+    {
+      "name": "Business & markets",
+      "items": [
+        [
+          "Financial Times",
+          "London · paywalled",
+          "https://www.ft.com/"
+        ],
+        [
+          "FT World",
+          "International desk",
+          "https://www.ft.com/world"
+        ],
+        [
+          "FT Emerging Markets",
+          "Asia, Africa, Latin America",
+          "https://www.ft.com/emerging-markets"
+        ]
+      ]
+    },
+    {
+      "name": "Translated & global",
+      "items": [
+        [
+          "Worldcrunch",
+          "Non-English press",
+          "https://worldcrunch.com/"
+        ],
+        [
+          "Global Voices",
+          "Citizen media",
+          "https://globalvoices.org/"
+        ],
+        [
+          "Rest of World",
+          "Tech beyond the West",
+          "https://restofworld.org/"
+        ]
+      ]
+    },
+    {
+      "name": "Voices without a feed",
+      "items": [
+        [
+          "Bisan Owda",
+          "Gaza · journalist and filmmaker · Instagram",
+          "https://www.instagram.com/wizard_bisan1/",
+          "me",
+          "Palestine"
+        ],
+        [
+          "Sami Hamdi",
+          "Middle East commentator · Move Collective",
+          "https://movecollective.com",
+          "me",
+          "Regional"
+        ],
+        [
+          "Dmitri Trenin",
+          "Moscow · Russian International Affairs Council",
+          "https://russiancouncil.ru/en/dmitriy-trenin",
+          "eu",
+          "Russia"
+        ],
+        [
+          "Laith Marouf",
+          "Palestine & Lebanon · Free Palestine TV",
+          "https://freepalestinetv.substack.com",
+          "me",
+          "Regional"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,403 @@
+{
+ "_note": "Voice desks: people rather than outlets. Read each refresh like the news feeds (WebFetch the 'feed' address, save posts to in/voice-<CODE>.jsonl). 'label' says who they are in neutral, checkable terms, ideally their own description. 'theatres' decides which story windows show their posts. Voices with a 'notes' address also post Substack Notes (short posts); read those too and merge them with the newsletter posts. Voices with a 'lang' post in that language: ask for the exact original text and a literal English translation (keep loaded words as they are); the page shows the English with a 'Translated from' tag and keeps the original. 'region' and 'country' file each voice in the Source index by the place they cover (regions: me, sa, ea, ca, af, la, eu = Europe, ru = Russia, us = United States, gl, tech = the Tech desk). Cadence (26 Nov 2026): voices marked \"cadence\": \"weekly\" are essayists, fetched only on Sunday mornings, before the editorial; the rest are fetched every morning. A voice not fetched keeps its previous posts for up to 8 days. 'only' (27 Dec 2026) names the one author to keep where a voice's feed is shared with other writers. 'read': 'opening' means the titles say nothing, so each episode is shown by the opening words of its author's own summary.",
+ "voices": [
+  {
+   "code": "MARANDI",
+   "name": "Seyed Mohammad Marandi",
+   "platform": "Telegram",
+   "feed": "https://t.me/s/s_m_marandi",
+   "home": "https://t.me/s_m_marandi",
+   "label": "Professor, University of Tehran · describes himself as a defender of the Islamic revolution",
+   "theatres": [
+    "gi"
+   ],
+   "region": "me",
+   "country": "Iran"
+  },
+  {
+   "code": "ZICHEN",
+   "name": "Zichen Wang · Pekingnology",
+   "platform": "Substack",
+   "feed": "https://www.pekingnology.com/feed",
+   "home": "https://www.pekingnology.com",
+   "label": "Research fellow, Center for China and Globalization (non-governmental, Beijing) · eleven years at Xinhua · translates debates inside China",
+   "theatres": [
+    "cn"
+   ],
+   "region": "ea",
+   "country": "China",
+   "cadence": "weekly"
+  },
+  {
+   "code": "BERTRAND",
+   "name": "Arnaud Bertrand",
+   "platform": "Substack",
+   "feed": "https://arnaudbertrand.substack.com/feed",
+   "home": "https://arnaudbertrand.substack.com",
+   "label": "French entrepreneur, lived in China eight years · writes on China and geopolitics · his commentary has been promoted by Xinhua",
+   "theatres": [
+    "cn"
+   ],
+   "notes": "https://substack.com/api/v1/reader/feed/profile/7979108?types%5B%5D=note",
+   "handle": "arnaudbertrand",
+   "region": "ea",
+   "country": "China",
+   "cadence": "weekly"
+  },
+  {
+   "code": "SHEHADA",
+   "name": "Muhammad Shehada",
+   "platform": "Substack",
+   "feed": "https://muhammadshehada.substack.com/feed",
+   "home": "https://muhammadshehada.substack.com",
+   "label": "Describes himself as a Gazan writer and political analyst",
+   "theatres": [
+    "ip"
+   ],
+   "region": "me",
+   "country": "Palestine",
+   "cadence": "weekly"
+  },
+  {
+   "code": "JAMOUS",
+   "name": "Rami Abou Jamous · Orient XXI",
+   "platform": "Orient XXI",
+   "feed": "https://orientxxi.info/?page=backend&lang=fr",
+   "only": "Rami Abou Jamous",
+   "lang": "fr",
+   "home": "https://orientxxi.info/en/auteur1342.html",
+   "label": "Palestinian journalist living in Gaza · keeps a first-person diary of the war for Orient XXI · writes in French, translated here",
+   "theatres": [
+    "ip"
+   ],
+   "region": "me",
+   "country": "Palestine",
+   "cadence": "weekly"
+  },
+  {
+   "code": "STANOVAYA",
+   "name": "Tatiana Stanovaya · R.Politik",
+   "platform": "Telegram",
+   "feed": "https://t.me/s/rpolitik",
+   "home": "https://t.me/rpolitik",
+   "label": "Founder of R.Politik, which analyses Kremlin politics · based in France since 2010",
+   "theatres": [
+    "ru"
+   ],
+   "region": "ru",
+   "country": "Russia"
+  },
+  {
+   "code": "HUSSAIN",
+   "name": "Talat Hussain",
+   "platform": "Substack",
+   "feed": "https://talathussain.substack.com/feed",
+   "home": "https://talathussain.substack.com",
+   "label": "Commentary on political and international affairs with a special focus on Pakistan",
+   "theatres": [
+    "sa"
+   ],
+   "region": "sa",
+   "country": "Pakistan",
+   "cadence": "weekly"
+  },
+  {
+   "code": "VENKAT",
+   "name": "Rohan Venkat · India Inside Out",
+   "platform": "Substack",
+   "feed": "https://rohanvenkat.substack.com/feed",
+   "home": "https://rohanvenkat.substack.com",
+   "label": "Writes on Indian politics and foreign policy · non-resident visiting scholar, Center for the Advanced Study of India, University of Pennsylvania",
+   "theatres": [
+    "sa"
+   ],
+   "notes": "https://substack.com/api/v1/reader/feed/profile/1093666?types%5B%5D=note",
+   "handle": "rohanvenkat",
+   "region": "sa",
+   "country": "India",
+   "cadence": "weekly"
+  },
+  {
+   "code": "OPALO",
+   "name": "Ken Opalo · An Africanist Perspective",
+   "platform": "Substack",
+   "feed": "https://www.africanistperspective.com/feed",
+   "home": "https://www.africanistperspective.com",
+   "label": "Associate professor, Georgetown School of Foreign Service · writes on African political economy",
+   "theatres": [
+    "af"
+   ],
+   "notes": "https://substack.com/api/v1/reader/feed/profile/116458137?types%5B%5D=note",
+   "handle": "kenopalo",
+   "region": "af",
+   "country": "Regional",
+   "cadence": "weekly"
+  },
+  {
+   "code": "OGUNMODEDE",
+   "name": "Chris Ogunmodede · Penkelemesi",
+   "platform": "Substack",
+   "feed": "https://coogunmodede.substack.com/feed",
+   "home": "https://coogunmodede.substack.com",
+   "label": "Writes on African affairs from Dakar to Dar es Salaam",
+   "theatres": [
+    "af"
+   ],
+   "notes": "https://substack.com/api/v1/reader/feed/profile/16202960?types%5B%5D=note",
+   "handle": "coogunmodede",
+   "region": "af",
+   "country": "Regional",
+   "cadence": "weekly"
+  },
+  {
+   "code": "STUENKEL",
+   "name": "Oliver Stuenkel · Política Global",
+   "platform": "Substack",
+   "feed": "https://oliverstuenkel.substack.com/archive",
+   "home": "https://oliverstuenkel.substack.com",
+   "label": "Professor of international relations, Brazil · writes in Portuguese on emerging powers and Latin America",
+   "theatres": [
+    "la"
+   ],
+   "region": "la",
+   "country": "Brazil",
+   "cadence": "weekly"
+  },
+  {
+   "code": "LARISON",
+   "name": "Daniel Larison · Eunomia",
+   "platform": "Substack",
+   "feed": "https://daniellarison.substack.com/feed",
+   "home": "https://daniellarison.substack.com",
+   "label": "Contributor, Responsible Statecraft · argues for restraint in US foreign policy",
+   "theatres": [
+    "dc"
+   ],
+   "region": "us",
+   "country": "United States",
+   "cadence": "weekly"
+  },
+  {
+   "code": "OBRIEN",
+   "name": "Phillips O'Brien",
+   "platform": "Substack",
+   "feed": "https://phillipspobrien.substack.com/feed",
+   "home": "https://phillipspobrien.substack.com",
+   "label": "Professor of strategic studies, University of St Andrews · writes chiefly on the Russia–Ukraine war",
+   "theatres": [
+    "eu",
+    "ru"
+   ],
+   "notes": "https://substack.com/api/v1/reader/feed/profile/109940878?types%5B%5D=note",
+   "handle": "phillipspobrien",
+   "region": "eu",
+   "country": "Ukraine",
+   "cadence": "weekly"
+  },
+  {
+   "code": "TOOZE",
+   "name": "Adam Tooze · Chartbook",
+   "platform": "Substack",
+   "feed": "https://adamtooze.substack.com/feed",
+   "home": "https://adamtooze.substack.com",
+   "label": "Historian · writes on economics, geopolitics and history",
+   "theatres": [
+    "ec"
+   ],
+   "notes": "https://substack.com/api/v1/reader/feed/profile/2779232?types%5B%5D=note",
+   "handle": "adamtooze",
+   "region": "gl",
+   "country": "Global",
+   "cadence": "weekly"
+  },
+  {
+   "code": "KALDAS",
+   "name": "Timothy Kaldas",
+   "platform": "Bluesky",
+   "feed": "https://bsky.app/profile/tekaldas.bsky.social/rss",
+   "home": "https://bsky.app/profile/tekaldas.bsky.social",
+   "label": "Deputy director, Tahrir Institute for Middle East Policy · writes on Egypt and its economy",
+   "theatres": [
+    "wa"
+   ],
+   "region": "me",
+   "country": "Egypt"
+  },
+  {
+   "code": "COLLINS",
+   "name": "Joshua Collins",
+   "platform": "Bluesky",
+   "feed": "https://bsky.app/profile/murosinvisibles.bsky.social/rss",
+   "home": "https://bsky.app/profile/murosinvisibles.bsky.social",
+   "label": "Journalist on Latin America · editor, Pirate Wire Services",
+   "theatres": [
+    "la"
+   ],
+   "region": "la",
+   "country": "Regional"
+  },
+  {
+   "code": "MINREX",
+   "name": "Cuba’s Foreign Ministry",
+   "platform": "Telegram",
+   "feed": "https://t.me/s/minrexcuba",
+   "home": "https://t.me/minrexcuba",
+   "label": "Official channel of Cuba’s foreign ministry · the government’s own statements in Spanish, translated here",
+   "theatres": [
+    "la"
+   ],
+   "region": "la",
+   "country": "Cuba",
+   "lang": "es",
+   "cadence": "weekly"
+  },
+  {
+   "code": "YSANCHEZ",
+   "name": "Yoani Sánchez · 14ymedio",
+   "platform": "Podcast",
+   "feed": "https://www.14ymedio.com/blogs/cafecito-informativo/",
+   "read": "opening",
+   "home": "https://www.14ymedio.com/blogs/cafecito-informativo/",
+   "label": "Journalist in Havana, founder and director of 14ymedio · critic of the Cuban government · speaks in Spanish, translated here",
+   "theatres": [
+    "la"
+   ],
+   "region": "la",
+   "country": "Cuba",
+   "lang": "es",
+   "cadence": "weekly"
+  },
+  {
+   "code": "BUTUSOV",
+   "name": "Yuri Butusov",
+   "platform": "Telegram",
+   "feed": "https://t.me/s/butusovplus",
+   "home": "https://t.me/butusovplus",
+   "label": "Editor-in-chief, Censor.NET (Ukraine) · reports from the front · posts in Ukrainian, translated here",
+   "theatres": [
+    "eu",
+    "ru"
+   ],
+   "lang": "uk",
+   "region": "eu",
+   "country": "Ukraine"
+  },
+  {
+   "code": "SAREE",
+   "name": "Yahya Saree",
+   "platform": "Telegram",
+   "feed": "https://t.me/s/army21ye",
+   "home": "https://t.me/army21ye",
+   "label": "Official military spokesman of Ansar Allah (the Houthis), a party to the war · statements in Arabic, translated here",
+   "theatres": [
+    "wa"
+   ],
+   "lang": "ar",
+   "region": "me",
+   "country": "Yemen"
+  },
+  {
+   "code": "NASSER",
+   "name": "Afrah Nasser",
+   "platform": "Blog",
+   "feed": "https://afrahnasser.blogspot.com/feeds/posts/default",
+   "home": "https://afrahnasser.blogspot.com",
+   "label": "Describes herself as a Yemeni journalist, researcher and human rights advocate",
+   "theatres": [
+    "wa"
+   ],
+   "region": "me",
+   "country": "Yemen",
+   "cadence": "weekly"
+  },
+  {
+   "code": "HUANG",
+   "name": "T.P. Huang",
+   "platform": "Substack",
+   "feed": "https://tphuang.substack.com/feed",
+   "home": "https://tphuang.substack.com",
+   "label": "Writes on China's EVs, clean energy, chips and aerospace · generally upbeat on Chinese industry",
+   "theatres": [
+    "tech",
+    "cn"
+   ],
+   "region": "tech",
+   "country": "China",
+   "cadence": "weekly"
+  },
+  {
+   "code": "MORTAZAVI",
+   "name": "Negar Mortazavi · The Iran Podcast",
+   "platform": "Podcast",
+   "feed": "https://anchor.fm/s/3145eda0/podcast/rss",
+   "home": "https://negarmortazavi.com",
+   "label": "Iranian-American journalist and commentator · hosts The Iran Podcast, conversations on Iranian politics and society",
+   "theatres": [
+    "gi"
+   ],
+   "region": "me",
+   "country": "Iran",
+   "cadence": "weekly"
+  },
+  {
+   "code": "MEARSHEIMER",
+   "name": "John Mearsheimer",
+   "platform": "Substack",
+   "feed": "https://mearsheimer.substack.com/feed",
+   "home": "https://mearsheimer.substack.com",
+   "label": "Political scientist, University of Chicago · realist school of international relations",
+   "theatres": [
+    "ru",
+    "eu",
+    "dc"
+   ],
+   "region": "us",
+   "country": "United States",
+   "cadence": "weekly"
+  },
+  {
+   "code": "AYYUB",
+   "name": "Rana Ayyub",
+   "platform": "Substack",
+   "feed": "https://ranaayyub.substack.com/feed",
+   "home": "https://ranaayyub.substack.com",
+   "label": "Indian investigative journalist, author of Gujarat Files · describes her newsletter as journalism “undeterred in the face of autocratic power”",
+   "theatres": [
+    "sa"
+   ],
+   "region": "sa",
+   "country": "India",
+   "cadence": "weekly"
+  },
+  {
+   "code": "VAROUFAKIS",
+   "name": "Yanis Varoufakis",
+   "platform": "Bluesky",
+   "feed": "https://bsky.app/profile/yanisvaroufakis.bsky.social/rss",
+   "home": "https://bsky.app/profile/yanisvaroufakis.bsky.social",
+   "label": "Economist and former Greek finance minister · describes himself as a politician and activist representing MeRA25",
+   "theatres": [
+    "eu",
+    "ec"
+   ],
+   "region": "eu",
+   "country": "Regional"
+  },
+  {
+   "code": "JIANG",
+   "name": "Jiang Xueqin · Predictive History",
+   "platform": "YouTube",
+   "feed": "https://anchor.fm/s/10a2d2214/podcast/rss",
+   "feedNote": "A listener's audio mirror of his YouTube channel, used for titles only; posts link to his channel",
+   "linkTo": "home",
+   "home": "https://www.youtube.com/@PredictiveHistory",
+   "label": "Beijing-based teacher and YouTuber · reads world affairs through historical cycles, game theory and eschatology, and says so openly",
+   "theatres": [
+    "cn"
+   ],
+   "region": "ea",
+   "country": "China",
+   "cadence": "weekly"
+  }
+ ]
+}
