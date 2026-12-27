@@ -30,7 +30,7 @@ const linkOf = x => {
 };
 export function readFeed(xml, { max = 8, only = null } = {}) {
   let blocks = xml.match(/<item[\s>][\s\S]*?<\/item>/gi) || xml.match(/<entry[\s>][\s\S]*?<\/entry>/gi) || [];
-  if (!blocks.length) throw new Error("no items in the feed");
+  if (!blocks.length) throw new Error(`no items: got ${/<(rss|feed|rdf:RDF|html|\?xml)\b/i.exec(xml)?.[1] || "something else"}, ${xml.length} characters`);
   if (only) blocks = blocks.filter(b => plain(tag(b, "dc:creator", "author", "name")).includes(only));
   return blocks.slice(0, max).map(b => {
     const desc = plain(tag(b, "description", "summary", "content:encoded", "content"));
@@ -38,15 +38,17 @@ export function readFeed(xml, { max = 8, only = null } = {}) {
   }).filter(i => i.title && i.link);
 }
 
-// t.me/s/<channel>: newest first. A post without words takes the title of the link it shares.
+// t.me/s/<channel>: newest first. A post with no words of its own takes the title of the link it shares, or is left out.
 export function readTelegram(html, { max = 8 } = {}) {
   const posts = html.split(/<div class="tgme_widget_message_wrap/).slice(1);
   if (!posts.length) throw new Error("no posts in the preview");
   return posts.reverse().map(p => {
     const id = /data-post="([^"]+)"/.exec(p)?.[1];
-    const text = /<div class="[^"]*js-message_text[^"]*"[^>]*>([\s\S]*?)<\/div>/.exec(p)?.[1] || /class="link_preview_title"[^>]*>([\s\S]*?)<\/div>/.exec(p)?.[1] || "";
+    const part = re => tidy(unescape(noTags(re.exec(p)?.[1] || "")));
+    const said = part(/<div class="[^"]*js-message_text[^"]*"[^>]*>([\s\S]*?)<\/div>/);
+    const text = said.replace(/https?:\/\/\S+/g, "").trim() ? said : part(/class="link_preview_title"[^>]*>([\s\S]*?)<\/div>/);
     const date = [...p.matchAll(/<time[^>]*datetime="([^"]+)"/g)].at(-1)?.[1] || "";
-    return { title: cut(tidy(unescape(noTags(text))), 140), link: id ? `https://t.me/${id}` : "", date };
+    return { title: cut(text, 140), link: id ? `https://t.me/${id}` : "", date };
   }).filter(i => i.title && i.link).slice(0, max);
 }
 
