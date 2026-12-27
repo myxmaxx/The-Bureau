@@ -49,7 +49,7 @@ export function readTelegram(html, { max = 8 } = {}) {
     const text = said.replace(/https?:\/\/\S+/g, "").trim() ? said : part(/class="link_preview_title"[^>]*>([\s\S]*?)<\/div>/);
     const date = [...p.matchAll(/<time[^>]*datetime="([^"]+)"/g)].at(-1)?.[1] || "";
     return { title: cut(text, 140), link: id ? `https://t.me/${id}` : "", date };
-  }).filter(i => i.title && i.link).slice(0, max);
+  }).filter(i => i.link && i.title.replace(/^[-\s]*YouTube$/, "")).slice(0, max);      // "- YouTube" is a live video with no title yet
 }
 
 export function readNotes(text, handle, { max = 5 } = {}) {
