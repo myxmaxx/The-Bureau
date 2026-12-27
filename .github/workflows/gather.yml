@@ -1,0 +1,27 @@
+name: Gather the news
+on:
+  push:
+    branches: [main]
+    paths: ['gather/request.json']
+permissions:
+  contents: write
+concurrency:
+  group: gather
+  cancel-in-progress: true
+jobs:
+  gather:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+      - name: Read the feeds and lock the result
+        run: node gather/gather.mjs
+      - name: Leave it on the feeds branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd out
+          git init -q -b feeds
+          git add news.json
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Gathered news, locked"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}" feeds
