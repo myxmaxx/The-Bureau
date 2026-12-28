@@ -91,7 +91,7 @@ const punch=t=>{const o=[{b:"11111",n:0}];let fig=false;[...t].forEach((k,i)=>{c
   const done=el.querySelector(".done"),out=$("punchtext"),box=$("punchout");let run=0;
   const show=k=>{done.setAttribute("d",each(0,k));const at=k?cols[k-1].n:0;out.firstChild.textContent=msg.slice(0,at);out.lastChild.textContent=msg.slice(at)};
   el.addEventListener("click",()=>{cancelAnimationFrame(run);const open=box.hidden;box.hidden=!open;el.setAttribute("aria-expanded",open);
-    if(!open){show(0);return}if(matchMedia("(prefers-reduced-motion: reduce)").matches){show(n);return}
+    show(0);if(!open)return;box.scrollIntoView({block:"end",behavior:reduce?"auto":"smooth"});if(matchMedia("(prefers-reduced-motion: reduce)").matches){show(n);return}
     const t0=performance.now(),ms=Math.min(2600,n*30),step=t=>{const k=Math.max(0,Math.min(n,Math.floor((t-t0)/ms*n)));show(k);if(k<n)run=requestAnimationFrame(step)};run=requestAnimationFrame(step)});
   size();addEventListener("resize",size);el.hidden=false})();
 

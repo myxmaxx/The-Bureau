@@ -13,6 +13,7 @@ button{font:inherit;color:inherit}
 .num{font:700 14px/1 "Courier Prime","Courier New",monospace;color:var(--tagink);background:var(--tagbg);padding:4px 6px 3px;white-space:nowrap;justify-self:start;align-self:start}
 
 /* the day's first leading file, punched in real five-hole teleprinter code; tapping it feeds the tape through and types it out */
+.codebar{background:#000;padding-bottom:env(safe-area-inset-bottom)}
 .punch{display:block;width:100%;margin:0;padding:0;border:0;background:#000;color:#fff;cursor:pointer;overflow:hidden;line-height:0;min-height:44px;-webkit-tap-highlight-color:transparent}
 .punch[hidden],.punchout[hidden]{display:none}
 .punch:focus-visible{outline:2px solid var(--amber);outline-offset:-2px}

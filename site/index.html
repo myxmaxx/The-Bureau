@@ -27,8 +27,6 @@ apply();if(m&&m.addEventListener)m.addEventListener("change",apply)})();</script
 </head>
 <body>
 <button class="newbar" id="newbar" type="button" hidden></button>
-<button class="punch" id="punch" type="button" aria-expanded="false" aria-controls="punchtext" aria-label="A line of punched teleprinter code. Tap to decode it." hidden></button>
-<div class="punchout" id="punchout" hidden><p id="punchtext"><span></span><span class="rest"></span></p></div>
 <div class="wrap">
   <div class="top lab" id="dateline"></div>
   <header class="mast"><h1>The Bureau</h1></header>
@@ -94,6 +92,11 @@ apply();if(m&&m.addEventListener)m.addEventListener("change",apply)})();</script
     </details>
   </div>
   <footer class="lab"><span id="foot"></span><br><span class="theme" id="theme" role="group" aria-label="Paper"><button type="button" data-th="auto">Auto</button><button type="button" data-th="light">Paper</button><button type="button" data-th="dark">Night</button></span></footer>
+</div>
+
+<div class="codebar">
+<button class="punch" id="punch" type="button" aria-expanded="false" aria-controls="punchtext" aria-label="A line of punched teleprinter code. Tap to decode it." hidden></button>
+<div class="punchout" id="punchout" hidden><p id="punchtext"><span></span><span class="rest"></span></p></div>
 </div>
 
 <div class="story" id="story" hidden role="dialog" aria-modal="true" aria-label="The Vignette">
