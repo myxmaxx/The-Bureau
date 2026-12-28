@@ -1,4 +1,9 @@
-const GEO=window.GEO; // the map outlines: site/geo-*.txt, joined into geo.js by the build
+const GEO0=window.GEO; // the map outlines: site/geo-*.txt, joined into geo.js by the build
+// The world is shown a quarter-turn clockwise from the stored outlines (owner's choice, 28 Dec 2026): South Asia the right way up, the Americas at the top.
+// The outlines, names, north angles and every story's place are turned together here, so the data and the build stay as they are.
+const quarter=([x,y])=>[1-y,x],GEO=(g=>{const N=41,north=[];for(let j=0;j<N;j++)for(let i=0;i<N;i++)north.push(g.north[(N-1-i)*N+j]+90);
+  return{...g,names:Object.fromEntries(Object.entries(g.names).map(([k,p])=>[k,quarter(p)])),north}})(GEO0);
+[...DATA.leads,...(DATA.radar||[]),...(DATA.marginalia||[])].forEach(f=>(f.places||[]).forEach(p=>{p.at=quarter(p.at)}));
 let leadList=[];
 const codesOf=c=>[...new Set(c.coverage.map(x=>x.code))];
 const drawLeads=()=>{leadList=DATA.leads.map((c,i)=>({c,i})).filter(({c})=>leadHits(c,cur));const n=leadList.length;
@@ -42,7 +47,7 @@ function fitView(fs,w,h,B){const X=fs.map(f=>f.p.at[0]),Y=fs.map(f=>f.p.at[1]);l
   return{s:Math.max(2.6,Math.min(fs.length>1?MAXZ:5,(w-150)/B/Math.max(b-a,1e-4),(h-130)/B/Math.max(d-c,1e-4))),x:x+m[0],y:y+m[1],r}}
 // Usually the whole world. On a day when every lead sits in one region, start on that region, because the world would show a single dot.
 const homeView=(w,h,B,f=mapped())=>{const a=f[0].p.at;return f.every(g=>Math.hypot(g.p.at[0]-a[0],g.p.at[1]-a[1])*B<44)?fitView(f,w,h,B):WORLD()};
-const mapSvg=()=>`<svg viewBox="0 0 1000 1000" aria-hidden="true"><path class="ld" d="${GEO.land}"/><path class="bd" d="${GEO.bord}"/></svg>`;
+const mapSvg=()=>`<svg viewBox="0 0 1000 1000" aria-hidden="true"><g transform="matrix(0 1 -1 0 1000 0)"><path class="ld" d="${GEO.land}"/><path class="bd" d="${GEO.bord}"/></g></svg>`;
 const MAXZ=11;let mv=WORLD(),msel=null,mshow=null,backMap=false;
 // Draws the map into el at view v. The world is a square of side B x v.s; v.x and v.y (0 to 1) sit at the centre of the frame.
 function drawMap(el,v,live,anim){const w=el.clientWidth,h=el.clientHeight;if(!w||!h)return;const B=live?Math.min(w,h):Math.max(w,h),S=B*v.s,lay=el.querySelector(".mlay"),svg=el.querySelector("svg");
