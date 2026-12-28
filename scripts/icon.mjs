@@ -1,12 +1,13 @@
-// Draws the app icon as PNGs: a letter B made only of its two gaps, the lower one lit. No image files are kept in the repo.
+// Draws the app icon as PNGs: a letter B in thirteen punched holes, white on black. No image files are kept in the repo.
+// Fed through a five-hole teleprinter a column at a time, it reads: letters follow, Y, Y, R. R and Y were the line-test signal.
 import { deflateSync } from "node:zlib";
 
-const NIGHT = [20, 22, 21], BONE = [243, 241, 234], AMBER = [224, 176, 98];
-// A gap: straight on the left, round on the right (x, y = top left; w, h = size).
-const gap = (x0, y0, w, h) => { const r = h / 2, cx = x0 + w - r, cy = y0 + r;
-  return (x, y) => x >= x0 && y >= y0 && y <= y0 + h && (x <= cx || Math.hypot(x - cx, y - cy) <= r); };
-const upper = gap(144, 96, 190, 140), lower = gap(144, 272, 232, 150);
-const colour = (x, y) => upper(x, y) ? BONE : lower(x, y) ? AMBER : NIGHT;
+const BLACK = [0, 0, 0], WHITE = [255, 255, 255];
+const B = ["###.", "#..#", "###.", "#..#", "###."], STEP = 80, HOLE = 34.5;
+const colour = (x, y) => {
+  const i = Math.round((x - 256) / STEP + 1.5), j = Math.round((y - 256) / STEP + 2);
+  return B[j]?.[i] === "#" && Math.hypot(x - 256 - (i - 1.5) * STEP, y - 256 - (j - 2) * STEP) <= HOLE ? WHITE : BLACK;
+};
 
 const table = Array.from({ length: 256 }, (_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xedb88320 ^ (n >>> 1) : n >>> 1; return n >>> 0; });
 const crc = b => { let c = 0xffffffff; for (const v of b) c = table[(c ^ v) & 255] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; };
