@@ -12,17 +12,6 @@ button{font:inherit;color:inherit}
 .lab{font:500 11px/1.4 "Archivo Narrow",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
 .num{font:700 14px/1 "Courier Prime","Courier New",monospace;color:var(--tagink);background:var(--tagbg);padding:4px 6px 3px;white-space:nowrap;justify-self:start;align-self:start}
 
-/* the day's first leading file, punched in real five-hole teleprinter code; tapping it feeds the tape through and types it out */
-.codebar{background:#000;padding-bottom:env(safe-area-inset-bottom)}
-.punch{display:block;width:100%;margin:0;padding:0;border:0;background:#000;color:#fff;cursor:pointer;overflow:hidden;line-height:0;min-height:44px;-webkit-tap-highlight-color:transparent}
-.punch[hidden],.punchout[hidden]{display:none}
-.punch:focus-visible{outline:2px solid var(--amber);outline-offset:-2px}
-.punch svg{display:block;position:relative;left:50%;transform:translateX(-50%);margin:0}
-.punch path{fill:currentColor}.punch .done{fill:#5c5c5c}
-.punchout{background:#000;color:#fff;padding:0 max(5vw,16px) 14px}
-.punchout p{max-width:760px;margin:0 auto;font:400 13px/1.5 "IBM Plex Mono",monospace;letter-spacing:.06em;text-align:center;text-wrap:balance}
-.punchout .rest{visibility:hidden}
-
 /* masthead */
 .top{text-align:center;padding-top:14px}
 .mast{text-align:center;padding:clamp(22px,4vw,34px) 0 clamp(20px,3.5vw,30px)}

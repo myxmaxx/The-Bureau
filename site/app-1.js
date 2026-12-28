@@ -76,25 +76,6 @@ $("tape").addEventListener("click",e=>{const a=e.target.closest(".ti");
 let tIdle=null;$("tape").addEventListener("click",()=>{clearTimeout(tIdle);if(tPaused)tIdle=setTimeout(()=>{tPaused=false;$("tape").classList.remove("paused");$("tstate").hidden=true},20000)});
 buildWire();drawTape();
 
-/* the coded line: the first leading file's headline in the International Telegraph Alphabet No. 2, five holes to a letter.
-   Tracks run 1, 2, drive hole, 3, 4, 5 from the top. Figures and stops share the letters' codes after a shift. */
-const ITA={A:"11000",B:"10011",C:"01110",D:"10010",E:"10000",F:"10110",G:"01011",H:"00101",I:"01100",J:"11010",K:"11110",L:"01001",M:"00111",N:"00110",O:"00011",P:"01101",Q:"11101",R:"01010",S:"10100",T:"00001",U:"11100",V:"01111",W:"11001",X:"10111",Y:"10101",Z:"10001"};
-const FIGS={1:"Q",2:"W",3:"E",4:"R",5:"T",6:"Y",7:"U",8:"I",9:"O",0:"P","-":"A","?":"B",":":"C","(":"K",")":"L",".":"M",",":"N","'":"S","/":"X","+":"Z","=":"V"};
-const plain=t=>t.normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/[\u2018\u2019\u201c\u201d"`]/g,"'").replace(/[\u2010-\u2015]/g,"-").replace(/\u2026/g,"...").replace(/&/g," and ").replace(/%/g," pct").replace(/\$/g,"usd ").replace(/\u00a3/g,"gbp ").replace(/\u20ac/g,"eur ").toUpperCase().replace(/[;!]/g,".").split("").filter(k=>k===" "||ITA[k]||FIGS[k]).join("").replace(/\s+/g," ").trim();
-const punch=t=>{const o=[{b:"11111",n:0}];let fig=false;[...t].forEach((k,i)=>{const f=!!FIGS[k];if(k!==" "&&f!==fig){o.push({b:f?"11011":"11111",n:i});fig=f}o.push({b:k===" "?"00100":ITA[f?FIGS[k]:k],n:i+1})});return o};
-(()=>{const c=(DATA.leads||[]).find(c=>visible(c.lead));if(!c)return;const msg=plain(c.lead.title),cols=punch(msg);if(!msg)return;
-  const ROW=[1.2,2.2,4.1,5.1,6.1],LEAD=160,n=cols.length,el=$("punch"),hole=(x,y,r)=>`M${x-r} ${y}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0`;
-  const drive=Array.from({length:n+2*LEAD},(_,i)=>hole(i+.5,3.15,.13)).join(""),each=(a,b)=>cols.slice(a,b).map((c,i)=>[...c.b].map((q,t)=>q==="1"?hole(LEAD+a+i+.5,ROW[t],.38):"").join("")).join("");
-  // The whole headline fits the screen, so a longer one is punched smaller.
-  const size=()=>{const p=Math.max(3.4,Math.min(8,innerWidth/(n+4))),s=el.firstChild;s.setAttribute("width",(n+2*LEAD)*p);s.setAttribute("height",7.3*p);s.style.marginBlock=Math.max(5,(44-7.3*p)/2)+"px"};
-  el.innerHTML=`<svg viewBox="0 0 ${n+2*LEAD} 7.3" aria-hidden="true"><path d="${drive}"/><path d="${each(0,n)}"/><path class="done" d=""/></svg>`;
-  const done=el.querySelector(".done"),out=$("punchtext"),box=$("punchout");let run=0;
-  const show=k=>{done.setAttribute("d",each(0,k));const at=k?cols[k-1].n:0;out.firstChild.textContent=msg.slice(0,at);out.lastChild.textContent=msg.slice(at)};
-  el.addEventListener("click",()=>{cancelAnimationFrame(run);const open=box.hidden;box.hidden=!open;el.setAttribute("aria-expanded",open);
-    show(0);if(!open)return;box.scrollIntoView({block:"end",behavior:reduce?"auto":"smooth"});if(matchMedia("(prefers-reduced-motion: reduce)").matches){show(n);return}
-    const t0=performance.now(),ms=Math.min(2600,n*30),step=t=>{const k=Math.max(0,Math.min(n,Math.floor((t-t0)/ms*n)));show(k);if(k<n)run=requestAnimationFrame(step)};run=requestAnimationFrame(step)});
-  size();addEventListener("resize",size);el.hidden=false})();
-
 let cur="all",limit=20;
 try{const s=localStorage.getItem("bu-desk");if(s&&(s==="all"||R[s]||T[s]||TH[s]||s.startsWith("d:")||s.startsWith("q:")||(s==="fol"&&followed.size)))cur=s;if(R[cur])cur="all"}catch(_){}
 
