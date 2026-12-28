@@ -1,7 +1,16 @@
 {
-  "asked": "2026-12-28T18:04:23.283Z",
-  "key": "RH_EGLg0eKIY3HKVVys59AF3Iotbj15BfoHrICW-x14",
-  "voices": [
-    "ELFARO"
+  "asked": "2026-12-28T18:20:13.992Z",
+  "key": "RauSYmbQ8dVkhgMWd8zyLzNeM0gswOnL2yluV6rTrx8",
+  "voices": [],
+  "trial": [
+    { "code": "BHADRA", "feed": "https://www.indianpunchline.com/feed/" },
+    { "code": "YETKIN-ALL", "feed": "https://yetkinreport.com/en/feed/" },
+    { "code": "YETKIN-HIM", "feed": "https://yetkinreport.com/en/feed/", "only": "Murat Yetkin" },
+    { "code": "SIMONS", "feed": "https://brightsimons.com/feed/" },
+    { "code": "RYBAR", "feed": "https://t.me/s/rybar_in_english" },
+    { "code": "PRASHAD-1", "feed": "https://thetricontinental.org/feed/", "match": "/newsletterissue/" },
+    { "code": "PRASHAD-2", "feed": "https://thetricontinental.org/newsletterissue/feed/" },
+    { "code": "PRASHAD-3", "feed": "https://thetricontinental.org/feed/?post_type=newsletterissue" },
+    { "code": "PRASHAD-4", "feed": "https://mronline.org/author/vijayprashad/feed/" }
   ]
 }

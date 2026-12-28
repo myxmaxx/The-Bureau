@@ -50,7 +50,8 @@ async function one(desk, kind) {
 }
 
 const wanted = request.voices === "all" ? voices : voices.filter(v => (request.voices || []).includes(v.code));
-const jobs = [...feeds.map(f => [f, "feed"]), ...wanted.map(v => [v, "voice"])], results = [];
+// A trial reads only the candidates written in the request, so nothing is added to the lists and no edition is touched.
+const jobs = request.trial ? request.trial.map(d => [d, "voice"]) : [...feeds.map(f => [f, "feed"]), ...wanted.map(v => [v, "voice"])], results = [];
 await Promise.all(Array.from({ length: 10 }, async () => { for (let j; (j = jobs.shift());) results.push(await one(...j)); }));
 results.sort((a, b) => a.kind.localeCompare(b.kind) || a.code.localeCompare(b.code));
 for (const r of results) console.log(`${r.ok ? "ok " : "✗  "} ${r.kind.padEnd(5)} ${r.code.padEnd(11)} ${r.ok ? r.items.length : r.error}`);
