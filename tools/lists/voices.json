@@ -1,5 +1,5 @@
 {
- "_note": "Voice desks: people rather than outlets. Read each refresh like the news feeds (WebFetch the 'feed' address, save posts to in/voice-<CODE>.jsonl). 'label' says who they are in neutral, checkable terms, ideally their own description. 'theatres' decides which story windows show their posts. Voices with a 'notes' address also post Substack Notes (short posts); read those too and merge them with the newsletter posts. Voices with a 'lang' post in that language: ask for the exact original text and a literal English translation (keep loaded words as they are); the page shows the English with a 'Translated from' tag and keeps the original. 'region' and 'country' file each voice in the Source index by the place they cover (regions: me, sa, ea, ca, af, la, eu = Europe, ru = Russia, us = United States, gl, tech = the Tech desk). Cadence (26 Nov 2026): voices marked \"cadence\": \"weekly\" are essayists, fetched only on Sunday mornings, before the editorial; the rest are fetched every morning. A voice not fetched keeps its previous posts for up to 8 days. 'only' (27 Dec 2026) names the one author to keep where a voice's feed is shared with other writers. 'read': 'opening' means the titles say nothing, so each episode is shown by the opening words of its author's own summary.",
+ "_note": "Voice desks: people rather than outlets. Read each refresh like the news feeds (WebFetch the 'feed' address, save posts to in/voice-<CODE>.jsonl). 'label' says who they are in neutral, checkable terms, ideally their own description. 'theatres' decides which story windows show their posts. Voices with a 'notes' address also post Substack Notes (short posts); read those too and merge them with the newsletter posts. Voices with a 'lang' post in that language: ask for the exact original text and a literal English translation (keep loaded words as they are); the page shows the English with a 'Translated from' tag and keeps the original. 'region' and 'country' file each voice in the Source index by the place they cover (regions: me, sa, ea, ca, af, la, eu = Europe, ru = Russia, us = United States, gl, tech = the Tech desk). Cadence (26 Nov 2026): voices marked \"cadence\": \"weekly\" are essayists, fetched only on Sunday mornings, before the editorial; the rest are fetched every morning. A voice not fetched keeps its previous posts for up to 8 days. 'only' (27 Dec 2026) names the one author to keep where a voice's feed is shared with other writers. 'read': 'opening' means the titles say nothing, so each episode is shown by the opening words of its author's own summary. Added 29 Dec 2026: El Faro English (a newsroom rather than a person; mostly a monthly magazine, so weekly). Its feed mixes Spanish and English: 'match' keeps only the items whose link contains that text, and 'host' swaps the feed's internal address for the public one.",
  "voices": [
   {
    "code": "MARANDI",
@@ -265,6 +265,25 @@
    "region": "la",
    "country": "Cuba",
    "lang": "es",
+   "cadence": "weekly"
+  },
+  {
+   "code": "ELFARO",
+   "name": "El Faro English",
+   "platform": "Magazine",
+   "feed": "https://beta.elfaro.net/en/rss.xml",
+   "match": "/en/",
+   "host": [
+    "elfaro-pwa.superdesk.pro",
+    "beta.elfaro.net"
+   ],
+   "home": "https://beta.elfaro.net/en/",
+   "label": "Independent newsroom covering Central America · founded in San Salvador, now based in Costa Rica",
+   "theatres": [
+    "la"
+   ],
+   "region": "la",
+   "country": "Regional",
    "cadence": "weekly"
   },
   {

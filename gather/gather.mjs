@@ -34,7 +34,9 @@ async function one(desk, kind) {
   try {
     const url = (desk.url || desk.feed).replace(/(substack\.com)\/archive$/, "$1/feed");
     const text = await get(url), max = kind === "feed" ? 8 : 6;
-    let items = isTelegram(url) ? readTelegram(text) : readFeed(text, { max: /bsky\.app/.test(url) ? 8 : max, only: desk.only });
+    let items = isTelegram(url) ? readTelegram(text) : readFeed(text, { max: desk.match ? 60 : /bsky\.app/.test(url) ? 8 : max, only: desk.only });
+    if (desk.match) items = items.filter(i => i.link.includes(desk.match)).slice(0, max);                       // one language of a mixed feed
+    if (desk.host) items.forEach(i => { i.link = i.link.replace(desk.host[0], desk.host[1]); });               // the feed's internal address, made public
     if (desk.telegram) items.push(...await get(desk.telegram).then(readTelegram).catch(() => []));
     if (desk.notes) {
       items.push(...await get(desk.notes).then(t => readNotes(t, desk.handle)).catch(() => []));
