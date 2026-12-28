@@ -1,9 +1,9 @@
 {
-  "asked": "2026-12-28T18:21:28.969Z",
-  "key": "FMAcZ6Lr3yyM7kNhR3UtmvT6P_Jq4LWm2tL8AyGnLiE",
-  "voices": [],
-  "trial": [
-    { "code": "BHADRA", "feed": "https://www.indianpunchline.com/feed/" },
-    { "code": "BHADRA-2", "feed": "https://indianpunchline.com/feed/" }
+  "asked": "2026-12-28T18:26:16.260Z",
+  "key": "dvCpYnyJQtHr6Z_yUa5_YfNeXICo10vLMCtouZfObH8",
+  "voices": [
+    "YETKIN",
+    "BHADRA",
+    "PRASHAD"
   ]
 }
