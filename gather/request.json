@@ -1,11 +1,8 @@
 {
-  "asked": "2027-01-01T04:27:32.321Z",
-  "key": "yYzD_gI0P8yrNS6KOHQu_DD5g1oSfgmz7kleva-6oiU",
+  "asked": "2027-01-01T04:28:36.537Z",
+  "key": "mvLGRu2Z4bvMc94KlnMsDBfh4QarMYjYZoiRmzv4pQc",
   "voices": [],
   "trial": [
-    { "code": "IRRA", "feed": "https://www.irrawaddy.com/feed" },
-    { "code": "KHOBOR", "feed": "https://rohingyakhobor.com/feed/" },
-    { "code": "KHOBOR-NEWS", "feed": "https://rohingyakhobor.com/category/rohingya-news/feed/" },
-    { "code": "NSLWIN", "feed": "https://nslwin.substack.com/feed" }
+    { "code": "KHOBOR", "feed": "https://rohingyakhobor.com/category/rohingya-news/feed/", "pages": 8 }
   ]
 }

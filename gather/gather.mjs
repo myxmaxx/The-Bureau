@@ -35,6 +35,11 @@ async function one(desk, kind) {
     const url = (desk.url || desk.feed).replace(/(substack\.com)\/archive$/, "$1/feed");
     const text = await get(url), max = kind === "feed" ? 8 : 6;
     let items = isTelegram(url) ? readTelegram(text) : readFeed(text, { max: desk.match ? 60 : /bsky\.app/.test(url) ? 8 : max, only: desk.only });
+    for (let n = 2; n <= (desk.pages || 1); n++) {                                                             // a feed that shows one story at a time: read its next pages too
+      const more = await get(`${url}${url.includes("?") ? "&" : "?"}paged=${n}`).then(t => readFeed(t, { max, only: desk.only })).catch(() => []);
+      if (!more.length) break;
+      items.push(...more.filter(i => !items.some(x => x.link === i.link)));
+    }
     if (desk.match) items = items.filter(i => i.link.includes(desk.match)).slice(0, max);                       // one language of a mixed feed
     if (desk.host) items.forEach(i => { i.link = i.link.replace(desk.host[0], desk.host[1]); });               // the feed's internal address, made public
     if (desk.telegram) items.push(...await get(desk.telegram).then(readTelegram).catch(() => []));
