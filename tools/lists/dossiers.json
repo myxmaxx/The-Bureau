@@ -7,6 +7,7 @@
   { "id": "lebanon", "name": "Lebanon and the south", "keywords": ["lebanon", "lebanese", "hezbollah", "beirut", "unifil", "litani"] },
   { "id": "ukraine", "name": "The war in Ukraine", "keywords": ["ukrain", "kyiv", "kharkiv", "odesa", "donbas", "donetsk", "luhansk", "zaporizh", "crimea", "kerch", "zelensk"] },
   { "id": "sudan", "name": "The war in Sudan", "keywords": ["sudan", "darfur", "khartoum", "el fasher", "el-fasher", "rapid support forces"] },
+  { "id": "arakan", "name": "The Rohingya and the war in Arakan", "keywords": ["rohingya", "arakan", "rakhine", "maungdaw", "buthidaung", "rathedaung", "sittwe", "kyaukphyu", "cox's bazar", "cox’s bazar", "kutupalong", "bhasan char"] },
   { "id": "cuba", "name": "Cuba and the United States", "standby": true, "keywords": ["cuba", "havana", "la habana", "díaz-canel", "diaz-canel", "guantánamo", "guantanamo"] }
  ]
 }

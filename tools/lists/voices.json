@@ -1,5 +1,5 @@
 {
- "_note": "Voice desks: people rather than outlets. Read each refresh like the news feeds (WebFetch the 'feed' address, save posts to in/voice-<CODE>.jsonl). 'label' says who they are in neutral, checkable terms, ideally their own description. 'theatres' decides which story windows show their posts. Voices with a 'notes' address also post Substack Notes (short posts); read those too and merge them with the newsletter posts. Voices with a 'lang' post in that language: ask for the exact original text and a literal English translation (keep loaded words as they are); the page shows the English with a 'Translated from' tag and keeps the original. 'region' and 'country' file each voice in the Source index by the place they cover (regions: me, sa, ea, ca, af, la, eu = Europe, ru = Russia, us = United States, gl, tech = the Tech desk). Cadence (26 Nov 2026): voices marked \"cadence\": \"weekly\" are essayists, fetched only on Sunday mornings, before the editorial; the rest are fetched every morning. A voice not fetched keeps its previous posts for up to 8 days. 'only' (27 Dec 2026) names the one author to keep where a voice's feed is shared with other writers. 'read': 'opening' means the titles say nothing, so each episode is shown by the opening words of its author's own summary. Added 29 Dec 2026: El Faro English (a newsroom rather than a person; mostly a monthly magazine, so weekly). Its feed mixes Spanish and English: 'match' keeps only the items whose link contains that text, and 'host' swaps the feed's internal address for the public one. Added 29 Dec 2026 at the owner's request: Murat Yetkin (read Monday to Saturday too; his site's feed has other writers, so 'only' keeps his own pieces), M. K. Bhadrakumar and Vijay Prashad (weekly). Tested through GitHub first.",
+ "_note": "Voice desks: people rather than outlets. Read each refresh like the news feeds (WebFetch the 'feed' address, save posts to in/voice-<CODE>.jsonl). 'label' says who they are in neutral, checkable terms, ideally their own description. 'theatres' decides which story windows show their posts. Voices with a 'notes' address also post Substack Notes (short posts); read those too and merge them with the newsletter posts. Voices with a 'lang' post in that language: ask for the exact original text and a literal English translation (keep loaded words as they are); the page shows the English with a 'Translated from' tag and keeps the original. 'region' and 'country' file each voice in the Source index by the place they cover (regions: me, sa, ea, ca, af, la, eu = Europe, ru = Russia, us = United States, gl, tech = the Tech desk). Cadence (26 Nov 2026): voices marked \"cadence\": \"weekly\" are essayists, fetched only on Sunday mornings, before the editorial; the rest are fetched every morning. A voice not fetched keeps its previous posts for up to 8 days. 'only' (27 Dec 2026) names the one author to keep where a voice's feed is shared with other writers. 'read': 'opening' means the titles say nothing, so each episode is shown by the opening words of its author's own summary. Added 29 Dec 2026: El Faro English (a newsroom rather than a person; mostly a monthly magazine, so weekly). Its feed mixes Spanish and English: 'match' keeps only the items whose link contains that text, and 'host' swaps the feed's internal address for the public one. Added 29 Dec 2026 at the owner's request: Murat Yetkin (read Monday to Saturday too; his site's feed has other writers, so 'only' keeps his own pieces), M. K. Bhadrakumar and Vijay Prashad (weekly). Tested through GitHub first. Added 1 Jan 2027 at the owner's request, for the Rohingya dossier: Nay San Lwin (weekly; his Substack refuses GitHub, so it is read with WebFetch on Sundays).",
  "voices": [
   {
    "code": "MARANDI",
@@ -460,6 +460,21 @@
    ],
    "region": "ea",
    "country": "China",
+   "cadence": "weekly"
+  },
+  {
+   "code": "NSLWIN",
+   "name": "Nay San Lwin · A Rohingya Perspective",
+   "platform": "Substack",
+   "feed": "https://nslwin.substack.com/feed",
+   "home": "https://nslwin.substack.com",
+   "label": "Rohingya campaigner · co-founder, Free Rohingya Coalition · co-chair, Arakan Rohingya National Council",
+   "theatres": [
+    "sa",
+    "sea"
+   ],
+   "region": "ea",
+   "country": "Myanmar",
    "cadence": "weekly"
   }
  ]
