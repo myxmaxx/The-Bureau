@@ -143,19 +143,22 @@ function fdate(d){try{return new Date(d+"T12:00:00Z").toLocaleDateString("en-GB"
 // Dossiers: standing files on the wars still running, built from what the Bureau has filed over the past three weeks.
 function dosList(){const D=(DATA.history&&DATA.history.dossiers)||{};return Object.values(D).filter(d=>d.entries&&d.entries.length)
   .sort((a,b)=>(b.entries[0].day||"").localeCompare(a.entries[0].day||"")||b.entries.length-a.entries.length)}
-function dosSpan(d){const days=[...new Set(d.entries.map(e=>e.day))];return {days:days.length,files:d.entries.filter(e=>e.kind==="file").length,voices:d.entries.filter(e=>e.kind==="voice").length,last:days[0]}}
+function dosSpan(d){const days=[...new Set(d.entries.map(e=>e.day))];if(d.tally){const T=Object.values(d.tally),sum=k=>T.reduce((n,t)=>n+(t[k]||0),0);return {days:T.length,files:sum("files"),voices:sum("voices"),last:days[0]}}return {days:days.length,files:d.entries.filter(e=>e.kind==="file").length,voices:d.entries.filter(e=>e.kind==="voice").length,last:days[0]}}
+const dosCount=(d,day)=>d.tally&&d.tally[day]?d.tally[day].files:d.entries.filter(e=>e.day===day&&e.kind==="file").length;
 function dosRow(e){return `<li><a href="${esc(e.link)}" target="_blank" rel="noopener"><span class="num">${esc(e.code)}</span><span>${e.lead?`<span class="dl">Lead</span>`:""}${esc(e.title)}${e.kind==="voice"?`<span class="ofc">${esc(e.name||"")}${e.lang?" · translated":""}</span>`:""}</span></a></li>`}
 function dosFrames(d){const s=dosSpan(d),files=d.entries.filter(e=>e.kind==="file"),vs=d.entries.filter(e=>e.kind==="voice"),out=[];
   out.push(`<span class="lab k">Dossier · ${s.files} files${s.voices?` · ${s.voices} voice posts`:""} · ${s.days} ${s.days===1?"day":"days"} · last filed ${esc(fdate(s.last))}</span><h3>${esc(d.name)}</h3>${d.brief?`<p class="ed" style="margin-top:22px">${esc(d.brief)}</p><span class="lab">State of play · ${esc(fdate(d.briefDay))}</span>`:""}`);
+  const past=(d.log||[]).filter(l=>l.day!==d.briefDay);   // each day's state of play, kept as it was written that day
+  if(past.length)out.push(`<span class="lab k">Day by day · as written at the time</span><ul class="ofl dlog">${past.slice(0,21).map(l=>`<li><span class="num">${esc(fdate(l.day))}</span><span>${esc(l.text)}</span></li>`).join("")}</ul>`);
   const days=[...new Set(files.map(e=>e.day))].slice(0,3);
-  days.forEach((day,k)=>{const all=files.filter(e=>e.day===day);out.push(`<span class="lab k">${k===0?"Latest":"Earlier"} · ${esc(fdate(day))} · ${all.length} ${all.length===1?"file":"files"}</span><ul class="ofl">${all.slice(0,6).map(dosRow).join("")}</ul>`)});
+  days.forEach((day,k)=>{const all=files.filter(e=>e.day===day),n=dosCount(d,day);out.push(`<span class="lab k">${k===0?"Latest":"Earlier"} · ${esc(fdate(day))} · ${n} ${n===1?"file":"files"}</span><ul class="ofl">${all.slice(0,6).map(dosRow).join("")}</ul>`)});
   if(vs.length)out.push(`<span class="lab k">Voices on it · last three weeks</span><ul class="ofl">${vs.slice(0,6).map(dosRow).join("")}</ul>`);
-  const by={};files.forEach(e=>by[e.code]=(by[e.code]||0)+1);const top=Object.entries(by).sort((a,b)=>b[1]-a[1]);
+  const by={};if(d.tally)Object.values(d.tally).forEach(t=>Object.entries(t.by||{}).forEach(([c,n])=>by[c]=(by[c]||0)+n));else files.forEach(e=>by[e.code]=(by[e.code]||0)+1);const top=Object.entries(by).sort((a,b)=>b[1]-a[1]);
   out.push(`<span class="lab k">Who has been filing</span><p class="dsrc">${top.map(([c,n])=>`<b>${esc(c)}</b> ${n}`).join(" ")}</p>${sk<deck.length-1?`<button class="go alt" type="button" data-next>NEXT DOSSIER</button>`:""}`);
   return out}
 function dosDeck(){return dosList().map((d,k)=>({num:`D-${pad(k+1)}`,reg:"Dossier",frames:()=>dosFrames(d)}))}
 function drawDossiers(){const L=dosList();$("dosval").textContent=L.length?`${L.length} open`:"None yet";
-  $("dossiers").innerHTML=L.length?L.map((d,k)=>{const s=dosSpan(d),fresh=d.entries.filter(e=>e.day===s.last&&e.kind==="file").length;
+  $("dossiers").innerHTML=L.length?L.map((d,k)=>{const s=dosSpan(d),fresh=dosCount(d,s.last);
     return `<button class="rrow drow" type="button" data-dk="${k}"><span class="num">D-${pad(k+1)}</span><span><span class="wmeta"><b>${s.files} FILES</b> · ${s.days} ${s.days===1?"DAY":"DAYS"} · ${fresh} ON ${esc(fdate(s.last)).toUpperCase()}</span><span class="wt">${esc(d.name)}</span>${d.brief?`<span class="rd">${esc(d.brief)}</span>`:""}</span></button>`}).join(""):`<p class="none">Dossiers fill from the next edition.</p>`}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-dk]");if(b)openStory(dosDeck(),+b.dataset.dk,0)});
 // Blind spots, kept inside Lacunae: the regional desks against a Western comparison (feeds that appear nowhere else on the page).
