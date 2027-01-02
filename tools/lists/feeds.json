@@ -1,5 +1,5 @@
 {
- "_note": "Each desk is one RSS feed. 'checked' means the feed was confirmed working when this file was written; others are best guesses — if one fails, the build log says so and the rest carry on. Regions: me, sa, ea, af, la, ca (Central Asia & Caucasus), gl. tier 'major' marks big outlets (they don't count as 'under the radar'). Not working when tested: MercoPress (feed stuck on October), The Daily Star (malformed, stale), Dhaka Tribune, TBS News (stale), IRNA, IFP. Also not working via Claude's tools when tested: Rappler, Frontier Myanmar, Eurasianet, The Diplomat, Addis Standard, Mail & Guardian; The East African feed is stale. Feeds with \"shelf\":\"tech\" form the Tech desk: only their AI, chip and big-tech stories reach the registry, at most 4 per source per edition. Added 22 Nov 2026: The Cradle (describes itself as covering West Asia 'from within the region'), Anadolu Agency (Turkey's state-run agency; world feed), InSight Crime. Folha de S.Paulo was wanted but its feeds are blocked to Claude's tools. 'country' files each source in the Source index (Regional/Global/Pan-African where it covers more than one); 'label' notes state ownership or funding, applied the same way to every source. Added 22 Nov 2026: Agência Brasil (English service; light, mostly economy and environment). 'max' caps how many files a source can put in the registry each edition (its strongest, in feed order, RSS before Telegram); The Cradle is capped at 8. Feeds with \"baseline\": true are a Western comparison, read like any other but never shown in the registry, leads or Source index: the build compares them with the regional desks for Blind spots. BBC, Guardian, NYT, DW, CNN and France 24 feeds are blocked to Claude's tools; NPR and Sky News work (Sky's feed is short). Removed 23 Nov 2026: Pandaily (overlapped TechNode) and TrendForce (weekly market forecasts), to keep the Tech desk in proportion. Feeds with a 'lang' are read in that language: ask for {\"orig\": exact original title, \"title\": literal English translation, \"link\", \"date\", \"desc\": literal English translation}; keep loaded words as written. Added 23 Nov 2026: TASS and Meduza (Russian), both capped at 8. Added 26 Nov 2026: China News Service (Chinese; state-owned; rolling feed, capped at 8), Kommersant (Russian; capped at 8) and Sahelien (French; Mali, Niger and Burkina Faso). Tested and not used: People's Daily and Xinhua Chinese RSS (stale), Studio Tamani and LeFaso.net (work, but Sahelien chosen). Added 26 Nov 2026 (evening): Press TV (read from its Telegram channel, as tehrantimes.com, IRNA, Mehr and Tasnim couldn't be reached), Ukrainska Pravda English (Kyiv Independent's feed refused), Dabanga for Sudan (Sudan Tribune's feed refused) (NDTV was tried for India and dropped the same night as too tabloid; The Hindu, Indian Express, Hindustan Times, Mint, Frontline and The Telegraph are blocked for Claude's fetch tool, Deccan Herald refused, and Scroll, ThePrint and The Wire have no working feed). The Cradle capped at 5 and its Telegram dropped. Trimmed 26 Nov 2026 (one in, one out): removed Buenos Aires Times, Global Voices, Meduza, Mexico News Daily, Mongabay, TechCrunch, TechNode. Added KCNA Watch (North Korea's state line; a list page, not RSS), Kyunghyang Shinmun English (South Korea; list page) and Toyo Keizai (Japan; Japanese, translated). Yonhap, Hankyoreh, KBS, Korea Times, JoongAng, NHK, Asahi, Mainichi, Jiji, Sankei, Tokyo Shimbun and Yahoo Japan were blocked or refused; Kyodo's feed carries only press releases. Tech desk set at four (26 Nov 2026): TechNode (China), TechCrunch (US), DigiTimes Asia (Taiwan), The Elec (South Korea). TechNode and TechCrunch restored; SCMP Tech dropped as a mainland Chinese source works. Pandaily (mainland China) tested and kept in reserve. Removed 29 Nov 2026 at the owner's request: Agência Brasil (feed stale since October). Restored 29 Dec 2026 at the owner's request: Agência Brasil (English service). The feed itself is current; Claude's web-fetch tool returns a stored copy from October 2026, which is why it looked stale in November. GitHub reads it. If GitHub can't on a given day, leave it out rather than WebFetch it. Added 1 Jan 2027 at the owner's request, for the Rohingya dossier: The Irrawaddy and Rohingya Khobor (Rohingya-led). Rohingya Khobor's feed shows one story at a time, so 'pages' tells GitHub to read its next pages too (?paged=2 and so on). Ruled out: Narinjara (writes 'Muslims', not 'Rohingya'), Kaladan Press (nothing since October 2026), Myanmar Now (feed wouldn't open). Added 2 Jan 2027 at the owner's request, for the Iran war: IRNA (Iran's state news agency; only GitHub can read it, so leave it out on a day GitHub can't) and Shafaq News (Iraq; chaired by Ali Hussein Feyli, grew out of a Feyli Kurdish foundation; no state owner or funder found). HRANA (counts the dead in Iran; funded by the US Congress through the National Endowment for Democracy) was suggested and turned down by the owner: don't suggest it again.",
+ "_note": "Each desk is one RSS feed. 'checked' means the feed was confirmed working when this file was written; others are best guesses — if one fails, the build log says so and the rest carry on. Regions: me, sa, ea, af, la, ca (Central Asia & Caucasus), gl. tier 'major' marks big outlets (they don't count as 'under the radar'). Not working when tested: MercoPress (feed stuck on October), The Daily Star (malformed, stale), Dhaka Tribune, TBS News (stale), IRNA, IFP. Also not working via Claude's tools when tested: Rappler, Frontier Myanmar, Eurasianet, The Diplomat, Addis Standard, Mail & Guardian; The East African feed is stale. Feeds with \"shelf\":\"tech\" form the Tech desk: only their AI, chip and big-tech stories reach the registry, at most 4 per source per edition. Added 22 Nov 2026: The Cradle (describes itself as covering West Asia 'from within the region'), Anadolu Agency (Turkey's state-run agency; world feed), InSight Crime. Folha de S.Paulo was wanted but its feeds are blocked to Claude's tools. 'country' files each source in the Source index (Regional/Global/Pan-African where it covers more than one); 'label' says who owns or pays for the source, in plain words. Every source has one (owner's decision, 2 Jan 2027: nearly every news outlet has a state or a wealthy backer, so name it for all of them); where an outlet doesn't disclose it, the label says that. Added 22 Nov 2026: Agência Brasil (English service; light, mostly economy and environment). 'max' caps how many files a source can put in the registry each edition (its strongest, in feed order, RSS before Telegram); The Cradle is capped at 8. Feeds with \"baseline\": true are a Western comparison, read like any other but never shown in the registry, leads or Source index: the build compares them with the regional desks for Blind spots. BBC, Guardian, NYT, DW, CNN and France 24 feeds are blocked to Claude's tools; NPR and Sky News work (Sky's feed is short). Removed 23 Nov 2026: Pandaily (overlapped TechNode) and TrendForce (weekly market forecasts), to keep the Tech desk in proportion. Feeds with a 'lang' are read in that language: ask for {\"orig\": exact original title, \"title\": literal English translation, \"link\", \"date\", \"desc\": literal English translation}; keep loaded words as written. Added 23 Nov 2026: TASS and Meduza (Russian), both capped at 8. Added 26 Nov 2026: China News Service (Chinese; state-owned; rolling feed, capped at 8), Kommersant (Russian; capped at 8) and Sahelien (French; Mali, Niger and Burkina Faso). Tested and not used: People's Daily and Xinhua Chinese RSS (stale), Studio Tamani and LeFaso.net (work, but Sahelien chosen). Added 26 Nov 2026 (evening): Press TV (read from its Telegram channel, as tehrantimes.com, IRNA, Mehr and Tasnim couldn't be reached), Ukrainska Pravda English (Kyiv Independent's feed refused), Dabanga for Sudan (Sudan Tribune's feed refused) (NDTV was tried for India and dropped the same night as too tabloid; The Hindu, Indian Express, Hindustan Times, Mint, Frontline and The Telegraph are blocked for Claude's fetch tool, Deccan Herald refused, and Scroll, ThePrint and The Wire have no working feed). The Cradle capped at 5 and its Telegram dropped. Trimmed 26 Nov 2026 (one in, one out): removed Buenos Aires Times, Global Voices, Meduza, Mexico News Daily, Mongabay, TechCrunch, TechNode. Added KCNA Watch (North Korea's state line; a list page, not RSS), Kyunghyang Shinmun English (South Korea; list page) and Toyo Keizai (Japan; Japanese, translated). Yonhap, Hankyoreh, KBS, Korea Times, JoongAng, NHK, Asahi, Mainichi, Jiji, Sankei, Tokyo Shimbun and Yahoo Japan were blocked or refused; Kyodo's feed carries only press releases. Tech desk set at four (26 Nov 2026): TechNode (China), TechCrunch (US), DigiTimes Asia (Taiwan), The Elec (South Korea). TechNode and TechCrunch restored; SCMP Tech dropped as a mainland Chinese source works. Pandaily (mainland China) tested and kept in reserve. Removed 29 Nov 2026 at the owner's request: Agência Brasil (feed stale since October). Restored 29 Dec 2026 at the owner's request: Agência Brasil (English service). The feed itself is current; Claude's web-fetch tool returns a stored copy from October 2026, which is why it looked stale in November. GitHub reads it. If GitHub can't on a given day, leave it out rather than WebFetch it. Added 1 Jan 2027 at the owner's request, for the Rohingya dossier: The Irrawaddy and Rohingya Khobor (Rohingya-led). Rohingya Khobor's feed shows one story at a time, so 'pages' tells GitHub to read its next pages too (?paged=2 and so on). Ruled out: Narinjara (writes 'Muslims', not 'Rohingya'), Kaladan Press (nothing since October 2026), Myanmar Now (feed wouldn't open). Added 2 Jan 2027 at the owner's request, for the Iran war: IRNA (Iran's state news agency; only GitHub can read it, so leave it out on a day GitHub can't) and Shafaq News (Iraq; chaired by Ali Hussein Feyli, grew out of a Feyli Kurdish foundation; no state owner or funder found). HRANA (counts the dead in Iran; funded by the US Congress through the National Endowment for Democracy) was suggested and turned down by the owner: don't suggest it again. Labels for the other 26 sources written 2 Jan 2027, from the outlets' own pages where they say, otherwise from press reports. NED is the National Endowment for Democracy, which the US Congress funds. Rest of World says it stops publishing on its own at the end of January 2027: watch for a new owner, or take it out.",
  "feeds": [
   {
    "code": "AJ",
@@ -19,7 +19,8 @@
    "origin": "Dhaka",
    "url": "https://en.prothomalo.com/feed",
    "checked": true,
-   "country": "Bangladesh"
+   "country": "Bangladesh",
+   "label": "owned by the Transcom Group, a Bangladeshi conglomerate"
   },
   {
    "code": "DWN",
@@ -28,7 +29,8 @@
    "origin": "Karachi",
    "url": "https://www.dawn.com/feeds/home",
    "checked": true,
-   "country": "Pakistan"
+   "country": "Pakistan",
+   "label": "owned by the Haroon and Saigol families"
   },
   {
    "code": "SCMP",
@@ -48,7 +50,8 @@
    "origin": "Pan-African",
    "url": "https://www.africanews.com/feed/rss",
    "checked": true,
-   "country": "Pan-African"
+   "country": "Pan-African",
+   "label": "part of Euronews, majority-owned by the Portuguese fund Alpac Capital"
   },
   {
    "code": "MP",
@@ -57,7 +60,8 @@
    "origin": "Montevideo",
    "url": "https://en.mercopress.com/rss",
    "checked": true,
-   "country": "Uruguay"
+   "country": "Uruguay",
+   "label": "calls itself independent · doesn't name its owner"
   },
   {
    "code": "AMW",
@@ -66,7 +70,8 @@
    "origin": "Iran & Gulf",
    "url": "https://amwaj.media/feed",
    "checked": true,
-   "country": "Regional"
+   "country": "Regional",
+   "label": "UK-based · doesn't say who owns or funds it"
   },
   {
    "code": "ROW",
@@ -75,7 +80,8 @@
    "origin": "Global",
    "url": "https://restofworld.org/feed/latest",
    "checked": true,
-   "country": "Global"
+   "country": "Global",
+   "label": "funded by its founder, daughter of Google's former chief"
   },
   {
    "code": "DM",
@@ -84,7 +90,8 @@
    "origin": "Johannesburg",
    "url": "https://www.dailymaverick.co.za/dmrss/",
    "checked": true,
-   "country": "South Africa"
+   "country": "South Africa",
+   "label": "funded by foundations, readers and shareholders, none holding a majority"
   },
   {
    "code": "PT",
@@ -93,7 +100,8 @@
    "origin": "Abuja",
    "url": "https://www.premiumtimesng.com/feed",
    "checked": true,
-   "country": "Nigeria"
+   "country": "Nigeria",
+   "label": "founder-led · its non-profit arm is funded by the MacArthur Foundation"
   },
   {
    "code": "OC",
@@ -102,7 +110,8 @@
    "origin": "Tbilisi",
    "url": "https://oc-media.org/feed/",
    "checked": true,
-   "country": "Georgia"
+   "country": "Georgia",
+   "label": "funded mostly by Western donors, governments among them"
   },
   {
    "code": "MEE",
@@ -111,7 +120,8 @@
    "origin": "London / regional",
    "url": "https://www.middleeasteye.net/rss",
    "checked": true,
-   "country": "Regional"
+   "country": "Regional",
+   "label": "doesn't name its funders · denies claims that Qatar pays for it"
   },
   {
    "code": "CODA",
@@ -120,7 +130,8 @@
    "origin": "Global",
    "url": "https://www.codastory.com/feed/",
    "checked": true,
-   "country": "Global"
+   "country": "Global",
+   "label": "non-profit · funded by foundations and the US-funded NED"
   },
   {
    "code": "HIM",
@@ -129,7 +140,8 @@
    "origin": "Colombo",
    "url": "https://www.himalmag.com/feed/",
    "checked": true,
-   "country": "Regional"
+   "country": "Regional",
+   "label": "non-profit · funded by foundations and the US-funded NED"
   },
   {
    "code": "VNE",
@@ -138,7 +150,8 @@
    "origin": "Hanoi",
    "url": "https://e.vnexpress.net/rss/news.rss",
    "checked": true,
-   "country": "Vietnam"
+   "country": "Vietnam",
+   "label": "under Vietnam's Ministry of Science and Technology · run by the tech firm FPT"
   },
   {
    "code": "DGT",
@@ -148,7 +161,8 @@
    "url": "https://www.digitimes.com/rss/daily.xml",
    "checked": true,
    "shelf": "tech",
-   "country": "Taiwan"
+   "country": "Taiwan",
+   "label": "publicly traded in Taiwan · chaired by Colley Hwang"
   },
   {
    "code": "ELEC",
@@ -158,7 +172,8 @@
    "url": "https://www.thelec.net/rss/allArticle.xml",
    "checked": true,
    "shelf": "tech",
-   "country": "South Korea"
+   "country": "South Korea",
+   "label": "private company run by the journalist Han Ju-yeop · doesn't name its owners"
   },
   {
    "code": "CRA",
@@ -168,6 +183,7 @@
    "url": "https://thecradle.co/feed",
    "checked": true,
    "country": "Lebanon",
+   "label": "says it runs on donations · doesn't say who owns it",
    "max": 5
   },
   {
@@ -188,7 +204,8 @@
    "origin": "Regional",
    "url": "https://insightcrime.org/feed/",
    "checked": true,
-   "country": "Regional"
+   "country": "Regional",
+   "label": "non-profit · funded by Sweden's government, earlier also by the US"
   },
   {
    "code": "NPR",
@@ -252,6 +269,7 @@
    "name": "Sahelien",
    "region": "af",
    "country": "Regional",
+   "label": "started with money from Mali's Klédu Group and Open Society",
    "url": "https://sahelien.com/feed/",
    "lang": "fr",
    "checked": true
@@ -285,6 +303,7 @@
    "region": "me",
    "origin": "Baghdad",
    "country": "Iraq",
+   "label": "calls itself independent · doesn't say who funds it",
    "url": "https://shafaq.com/en?rss=1",
    "max": 6,
    "checked": true
@@ -295,6 +314,7 @@
    "region": "eu",
    "origin": "Kyiv",
    "country": "Ukraine",
+   "label": "majority-owned by the investor Tomáš Fiala",
    "url": "https://www.pravda.com.ua/eng/rss/",
    "max": 8,
    "checked": true
@@ -327,6 +347,7 @@
    "region": "ea",
    "origin": "Seoul",
    "country": "South Korea",
+   "label": "about half owned by its own staff",
    "url": "https://www.khan.co.kr/english",
    "page": true,
    "max": 6,
@@ -340,7 +361,8 @@
    "url": "https://technode.com/feed/",
    "checked": true,
    "shelf": "tech",
-   "country": "China"
+   "country": "China",
+   "label": "private company backed by venture investors"
   },
   {
    "code": "TC",
@@ -350,7 +372,8 @@
    "url": "https://techcrunch.com/feed/",
    "checked": true,
    "shelf": "tech",
-   "country": "United States"
+   "country": "United States",
+   "label": "owned by the US private equity firm Regent"
   },
   {
    "code": "PL",
@@ -370,6 +393,7 @@
    "region": "la",
    "origin": "Mexico City",
    "country": "Mexico",
+   "label": "owned by its journalists' company · takes much government advertising",
    "url": "https://www.jornada.com.mx/rss/edicion.xml",
    "lang": "es",
    "max": 6,
@@ -381,6 +405,7 @@
    "region": "la",
    "origin": "Mexico City",
    "country": "Mexico",
+   "label": "owned by Travis and Tamanna Bembenek",
    "url": "https://mexiconewsdaily.com/feed/",
    "max": 5,
    "checked": true
@@ -413,7 +438,7 @@
    "region": "ea",
    "origin": "Arakan & Cox's Bazar",
    "country": "Myanmar",
-   "label": "Rohingya-led newsroom",
+   "label": "Rohingya-led newsroom · doesn't say who funds it",
    "url": "https://rohingyakhobor.com/category/rohingya-news/feed/",
    "pages": 8,
    "max": 6,
