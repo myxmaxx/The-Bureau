@@ -1,6 +1,7 @@
 // Open files: the registry's memory. Each edition's leads are matched to the files opened in earlier editions,
 // so a story that keeps leading carries its day count, what changed, and its earlier headlines.
 // The history travels inside data.json; each run reads the previous edition's data.json from <from>/prev.json.
+import { createHash } from "node:crypto";
 import { words, GENERIC, capWords } from "./rank.js";
 
 const DAY = 864e5;
@@ -93,36 +94,71 @@ export function carryHistory(prev, leads, now) {
 }
 
 // Dossiers: standing files on ongoing wars (lists/dossiers.json), built from what the Bureau has filed.
-// Every registry file and voice post whose headline matches a dossier is added; entries are kept for 21 days.
-const DOSSIER_DAYS = 21, DOSSIER_MAX = 60;
+// Every registry file and voice post whose headline matches a dossier is added. Changed 2 Jan 2027, when one day of the Iran war
+// pushed out everything before it: only the newest day is kept in full. Each earlier day keeps its leads and a spread of sources,
+// for 21 days. `tally` counts everything ever matched, `log` keeps each day's state of play, and `dropped` remembers files no
+// longer listed, so they aren't filed twice.
+const DOSSIER_DAYS = 21, DOSSIER_TODAY = 60, FILES_A_DAY = 6, VOICES_A_DAY = 2, LOG_DAYS = 60;
 const matcher = d => new RegExp("(^|[^\\p{L}])(" + d.keywords.map(k => k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")", "iu");
 export const dossierOf = (defs, text) => { for (const d of defs) if (matcher(d).test(text)) return d.id; return null; };
+const mark = link => createHash("sha1").update(link).digest("base64url").slice(0, 8);
+// The n best of a day: leads from different sources, then other sources, then more leads, then the rest.
+export function spread(list, n) {
+  const out = [], codes = new Set();
+  for (const ok of [e => e.lead && !codes.has(e.code), e => !codes.has(e.code), e => e.lead, () => true])
+    for (const e of list) if (out.length < n && !out.includes(e) && ok(e)) { out.push(e); codes.add(e.code); }
+  return out;
+}
+export function trimDossier(box, today) {
+  const days = [...new Set(box.entries.map(e => e.day))].filter(d => between(d, today) < DOSSIER_DAYS).sort().reverse(), kept = [];
+  days.forEach((day, k) => {
+    const all = box.entries.filter(e => e.day === day).sort((a, b) => (b.lead ? 1 : 0) - (a.lead ? 1 : 0));
+    const keep = k === 0 ? all.slice(0, DOSSIER_TODAY) : [...spread(all.filter(e => e.kind === "file"), FILES_A_DAY), ...spread(all.filter(e => e.kind === "voice"), VOICES_A_DAY)];
+    kept.push(...keep);
+    const gone = all.filter(e => !keep.includes(e)).map(e => mark(e.link));
+    if (gone.length) box.dropped[day] = [...new Set([...(box.dropped[day] || []), ...gone])];
+  });
+  box.entries = kept;
+  for (const day of Object.keys(box.dropped)) if (between(day, today) > 4) delete box.dropped[day];          // nothing older can come back: files are at most three days old
+  for (const day of Object.keys(box.tally)) { if (between(day, today) >= LOG_DAYS) delete box.tally[day]; else if (between(day, today) >= DOSSIER_DAYS) delete box.tally[day].by; }
+  box.log = box.log.filter(l => between(l.day, today) < LOG_DAYS).sort((a, b) => b.day.localeCompare(a.day));
+  return box;
+}
+const count = (tally, e) => { const t = tally[e.day] = tally[e.day] || { files: 0, voices: 0, by: {} }; if (e.kind === "voice") t.voices++; else { t.files++; t.by = t.by || {}; t.by[e.code] = (t.by[e.code] || 0) + 1; } };
 
 export function carryDossiers(prev, defs, { ledger, voices, leads, briefs = {} }, now) {
   const today = londonDay(now), log = [];
   const old = (prev && prev.history && prev.history.dossiers) || {};
   const out = {};
-  const add = (box, e) => { if (!box.entries.some(x => x.link === e.link)) box.entries.push(e); };
   const collect = (box, d, day, files, vs, leadLinks) => {
-    const re = matcher(d);
+    const re = matcher(d), had = new Map(box.entries.map(e => [e.link, e])), gone = new Set(Object.values(box.dropped).flat()), fresh = [];
+    const add = e => {
+      const was = had.get(e.link);
+      if (was) { if (was.day === day && e.lead) was.lead = true; return; }
+      if (gone.has(mark(e.link))) return;
+      had.set(e.link, e); fresh.push(e); count(box.tally, e);
+    };
     files.filter(f => re.test(f.title + " " + (f.summary || ""))).forEach(f =>
-      add(box, { day, kind: "file", title: f.title, link: f.link, code: f.code, lead: leadLinks.has(f.link) }));
+      add({ day, kind: "file", title: f.title, link: f.link, code: f.code, lead: leadLinks.has(f.link) }));
     vs.forEach(v => (v.posts || []).filter(p => re.test(p.title + " " + (p.orig || ""))).forEach(p =>
-      add(box, { day, kind: "voice", title: p.title, link: p.link, code: v.code, name: v.name, lang: p.lang || null })));
+      add({ day, kind: "voice", title: p.title, link: p.link, code: v.code, name: v.name, lang: p.lang || null })));
+    box.entries = [...fresh, ...box.entries];                                                                // an evening edition adds to the morning's files, newest first
   };
   for (const d of defs) {
-    const box = { id: d.id, name: d.name, entries: (old[d.id]?.entries || []).filter(e => e.day !== today), brief: old[d.id]?.brief || null, briefDay: old[d.id]?.briefDay || null };
+    const was = structuredClone(old[d.id] || {});
+    const box = { id: d.id, name: d.name, entries: was.entries || [], tally: was.tally || {}, log: was.log || [], dropped: was.dropped || {}, brief: was.brief || null, briefDay: was.briefDay || null };
+    if (!was.tally) box.entries.forEach(e => count(box.tally, e));                                           // a dossier from before 2 Jan 2027
+    if (!was.log && box.brief) box.log.push({ day: box.briefDay, text: box.brief });
     // The first run after dossiers existed: file the previous edition too, so they open with two days.
     if (!old[d.id] && prev && Array.isArray(prev.ledger) && prev.builtAt) {
       const pday = londonDay(prev.builtAt);
       if (pday !== today) collect(box, d, pday, prev.ledger, prev.voices || [], new Set((prev.leads || []).flatMap(c => c.coverage.map(x => x.link))));
     }
-    const before = box.entries.length;
+    const before = (box.tally[today]?.files || 0) + (box.tally[today]?.voices || 0);
     collect(box, d, today, ledger, voices, new Set(leads.flatMap(c => c.coverage.map(x => x.link))));
-    if (briefs[d.id]) { box.brief = briefs[d.id]; box.briefDay = today; }
-    box.entries = box.entries.filter(e => between(e.day, today) < DOSSIER_DAYS)
-      .sort((a, b) => b.day.localeCompare(a.day) || (b.lead - a.lead)).slice(0, DOSSIER_MAX);
-    const fresh = box.entries.filter(e => e.day === today).length;
+    if (briefs[d.id]) { box.brief = briefs[d.id]; box.briefDay = today; box.log = [{ day: today, text: box.brief }, ...box.log.filter(l => l.day !== today)]; }
+    trimDossier(box, today);
+    const fresh = (box.tally[today]?.files || 0) + (box.tally[today]?.voices || 0) - before;
     out[d.id] = box;
     log.push(`${d.id}: ${fresh} new today, ${box.entries.length} on file${box.brief ? ` · state of play from ${box.briefDay}` : " · no state of play yet"}`);
   }
@@ -154,7 +190,7 @@ export function sundayEdition(h, voices, now, ed = {}, force = false) {
     if (!wk.length) return null;
     return { id: f.id, daysLed: wk.length, day: between(f.opened, today) + 1, opened: f.opened, first: wk[0].title, latest: wk[wk.length - 1].title, link: wk[wk.length - 1].link, codes: [...new Set(wk.flatMap(e => e.codes))] };
   }).filter(Boolean).sort((a, b) => b.daysLed - a.daysLed || b.codes.length - a.codes.length).slice(0, 8);
-  const dossiers = Object.values(h.dossiers || {}).map(d => ({ id: d.id, name: d.name, files: d.entries.filter(e => e.kind === "file" && inWeek(e.day)).length, brief: d.brief || null }))
+  const dossiers = Object.values(h.dossiers || {}).map(d => ({ id: d.id, name: d.name, files: d.tally ? Object.entries(d.tally).reduce((n, [day, t]) => n + (inWeek(day) ? t.files : 0), 0) : d.entries.filter(e => e.kind === "file" && inWeek(e.day)).length, brief: d.brief || null }))
     .filter(d => d.files).sort((a, b) => b.files - a.files);
   const meta = Object.fromEntries(voices.map(v => [v.code, v]));
   const voicesOut = Object.entries(h.voiceWeek || {}).map(([code, list]) => ({ code, name: meta[code]?.name || code, label: meta[code]?.label || "", posts: list.length, latest: list[list.length - 1] || null }))
