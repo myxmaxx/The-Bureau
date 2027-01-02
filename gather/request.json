@@ -1,13 +1,5 @@
 {
-  "asked": "2027-01-02T12:10:05.330Z",
-  "key": "sOiaLsjNdy6Ew5KxJ0GFskcBcZ6RvmKN9wVUerX_ai0",
-  "voices": [],
-  "trial": [
-    { "code": "IRNA-TG", "feed": "https://t.me/s/IRNA_en" },
-    { "code": "IRNA-RSS", "feed": "https://en.irna.ir/rss" },
-    { "code": "SHAFAQ", "feed": "https://shafaq.com/en?rss=1" },
-    { "code": "SHAFAQ-SEC", "feed": "https://shafaq.com/en/Security?rss=1" },
-    { "code": "SHAFAQ-IRAQ", "feed": "https://shafaq.com/en/Iraq?rss=1" },
-    { "code": "AA", "feed": "https://www.aa.com.tr/en/rss/default?cat=world" }
-  ]
+  "asked": "2027-01-02T12:13:14.121Z",
+  "key": "18r-8i4DZVzxGESfJMarUuR0mRmTQeeY_T8JWR_d73E",
+  "voices": []
 }
